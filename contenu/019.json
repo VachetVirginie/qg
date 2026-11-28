@@ -1,0 +1,28 @@
+{
+  "subject": "Les assemblées citoyennes tirées au sort (démocratie délibérative)",
+  "title": "Les assemblées citoyennes tirées au sort",
+  "domain": "Droit",
+  "source": "personnel",
+  "intro": [
+    "Que se passe-t-il quand des personnes ordinaires ont du temps pour débattre ensemble d’une décision publique ?",
+    "Une assemblée citoyenne reconstitue cette situation en invitant un groupe choisi par tirage au sort."
+  ],
+  "mecanisme": "Les organisateurs contactent des personnes au hasard, puis composent le groupe selon des critères annoncés, comme l’âge ou le lieu de résidence. Les participants entendent des spécialistes, discutent en petits groupes et rédigent des propositions.",
+  "portee": "Le tirage ouvre la porte à des personnes peu présentes dans les institutions. L’intérêt tient aussi à la délibération : répartir la parole, examiner des informations contradictoires et permettre à chacun de réviser son avis en cours de travail.",
+  "posterite": "Les recommandations sont remises au commanditaire, qui peut en reprendre certaines dans une politique publique. Leur effet dépend donc de la réponse donnée aux participants et du suivi qui permet de voir ce que deviennent les propositions.",
+  "anecdote": "En France, les 150 membres de la Convention citoyenne pour le climat ont formulé 149 propositions. Parmi les sujets traités figuraient les déplacements, le logement et l’alimentation : des choix quotidiens que les participants ont examinés ensemble.",
+  "reference": {
+    "label": "CESE, « Conventions citoyennes », présentation des modalités et bilans.",
+    "url": "https://www.lecese.fr/conventions-citoyennes"
+  },
+  "sketch": {
+    "motif": "branches",
+    "caption": "Des personnes tirées au sort convergent vers une proposition commune."
+  },
+  "aliases": [
+    "Convention citoyenne",
+    "Assemblée citoyenne"
+  ],
+  "date": "2026-11-28",
+  "number": 19
+}
