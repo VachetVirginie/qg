@@ -1,0 +1,29 @@
+{
+  "title": "Le syndrome de Kessler",
+  "subject": "Le syndrome de Kessler",
+  "domain": "Sciences",
+  "source": "personnel",
+  "intro": [
+    "Un satellite détruit peut laisser des milliers de fragments qui continuent de tourner autour de la Terre.",
+    "Le syndrome de Kessler décrit une situation où les collisions alimentent elles-mêmes la production de nouveaux débris."
+  ],
+  "mecanisme": "Une collision entre objets en orbite disperse des fragments à grande vitesse. Certains restent longtemps sur des trajectoires qui croisent celles d’autres satellites. Chaque choc supplémentaire peut donc produire de nouveaux projectiles et augmenter le risque de rencontres futures.",
+  "portee": "Cette croissance peut se poursuivre même si les lancements cessent, lorsque les collisions produisent davantage de débris que les mécanismes naturels n’en éliminent. Le phénomène dépend des altitudes, des densités d’objets et de la durée de séjour des fragments.",
+  "posterite": "Proposé par Donald Kessler et Burton Cour-Palais en 1978, ce scénario éclaire la gestion des orbites. Réduire les objets abandonnés, prévenir les fragmentations et éviter certains chocs contribue à limiter l’accumulation qui prépare les collisions suivantes.",
+  "anecdote": "Donald Kessler a rappelé que l’expression populaire n’avait jamais reçu de définition strictement universelle. Son idée initiale portait sur une évolution progressive du milieu orbital, étudiée à partir de modèles de populations et de collisions.",
+  "reference": {
+    "label": "Donald Kessler, « The Kessler Syndrome », communication scientifique, NASA, 2010.",
+    "url": "https://ntrs.nasa.gov/api/citations/20100017226/downloads/20100017226.pdf"
+  },
+  "sketch": {
+    "motif": "branches",
+    "caption": "Une collision produit des fragments qui provoquent d’autres collisions."
+  },
+  "aliases": [
+    "Syndrome de Kessler"
+  ],
+  "pageId": 1368492,
+  "entity": "Q693564",
+  "date": "2026-11-29",
+  "number": 20
+}
