@@ -1,0 +1,29 @@
+{
+  "title": "Hans le Malin, le cheval",
+  "subject": "Hans le Malin, le cheval",
+  "domain": "Psychologie",
+  "source": "personnel",
+  "intro": [
+    "Au début du vingtième siècle, un cheval nommé Hans semble répondre à des calculs en frappant du sabot.",
+    "Le psychologue Oskar Pfungst cherche ce qui permet réellement à l’animal de donner ses réponses."
+  ],
+  "mecanisme": "Pfungst compare des situations où la personne qui interroge connaît la solution et d’autres où elle l’ignore. Il examine aussi ce qui se passe quand Hans ne peut pas voir cette personne, afin d’isoler les informations accessibles au cheval.",
+  "portee": "Les résultats dépendent fortement de ces conditions. Hans réagit à de petits changements involontaires de posture et de mouvement. Une réponse apparemment arithmétique peut donc émerger d’une interaction dans laquelle l’interrogateur transmet des indices sans s’en rendre compte.",
+  "posterite": "L’étude illustre pourquoi une expérience doit contrôler les attentes et les informations de ceux qui y participent. Elle invite notamment à organiser des observations où la personne qui recueille la réponse ne connaît pas la solution attendue à cet instant.",
+  "anecdote": "Dans une série de lectures de chiffres, Pfungst rapporte huit pour cent de bonnes réponses quand l’interrogateur ignore le chiffre et quatre-vingt-dix-huit pour cent lorsqu’il le connaît. Comparer les conditions transforme l’interprétation du numéro présenté au public.",
+  "reference": {
+    "label": "Oskar Pfungst, Clever Hans, traduction anglaise de 1911, résultats expérimentaux.",
+    "url": "https://www.gutenberg.org/files/33936/33936-h/33936-h.htm"
+  },
+  "sketch": {
+    "motif": "equilibre",
+    "caption": "Une réponse dépend de ce que sait la personne qui pose la question."
+  },
+  "aliases": [
+    "Hans le Malin"
+  ],
+  "pageId": 436876,
+  "entity": "Q1127291",
+  "date": "2026-11-30",
+  "number": 21
+}
