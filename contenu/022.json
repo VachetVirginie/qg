@@ -1,0 +1,30 @@
+{
+  "title": "L’événement de Carrington",
+  "subject": "L’événement de Carrington",
+  "domain": "Sciences",
+  "source": "personnel",
+  "intro": [
+    "En 1859, une violente perturbation du champ magnétique terrestre accompagne des aurores visibles jusque dans les régions tropicales.",
+    "Les lignes télégraphiques deviennent un témoin spectaculaire de l’activité du Soleil."
+  ],
+  "mecanisme": "Une forte perturbation du milieu spatial peut modifier rapidement le champ magnétique près du sol. Ces variations induisent des courants dans de longs conducteurs, notamment les lignes télégraphiques, dont le fonctionnement dépend alors de conditions dépassant leur installation locale.",
+  "portee": "Des services télégraphiques sont perturbés et des étincelles provoquent des incendies sur certaines lignes. Les observations d’aurores et les relevés magnétiques permettent de rapprocher des manifestations dispersées et de comprendre qu’elles appartiennent à un même épisode.",
+  "posterite": "L’événement sert aujourd’hui de référence pour préparer les systèmes techniques aux épisodes extrêmes de météorologie spatiale. L’électricité, les communications et la navigation par satellite exposent des infrastructures différentes de celles de 1859 aux effets de telles perturbations.",
+  "anecdote": "Les archives du Met Office conservent l’étude publiée en 1861 sur les mesures photographiques de l’observatoire de Kew. Le titre couvre une séquence allant du 28 août au 7 septembre : l’épisode historique déborde donc la seule journée associée au nom de Carrington.",
+  "reference": {
+    "label": "Met Office, archive de Balfour Stewart sur les perturbations magnétiques de 1859, publication de 1861.",
+    "url": "https://library.metoffice.gov.uk/Portal/Default/en-GB/recordview/index/634333"
+  },
+  "sketch": {
+    "motif": "onde",
+    "caption": "Une perturbation venue du Soleil atteint le champ magnétique terrestre."
+  },
+  "aliases": [
+    "Tempête solaire de 1859",
+    "Événement de Carrington"
+  ],
+  "pageId": 3466015,
+  "entity": "Q662051",
+  "date": "2026-12-02",
+  "number": 22
+}
