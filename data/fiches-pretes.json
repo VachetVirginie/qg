@@ -427,5 +427,244 @@
     },
     "pageId": 23105,
     "entity": "Q1413"
+  },
+  {
+    "title": "La Grande Puanteur de 1858",
+    "domain": "Histoire",
+    "source": "personnel",
+    "intro": [
+      "À Londres, pendant l’été 1858, la Tamise dégage une odeur qui devient insupportable jusque dans le Parlement.",
+      "Cette Grande Puanteur accélère la construction d’un réseau d’égouts qui transforme la capitale."
+    ],
+    "mecanisme": "Les eaux usées des habitations et les déchets industriels se déversent dans le fleuve. La croissance urbaine aggrave la pollution et la chaleur estivale rend la situation intenable. Les anciens égouts transportent les rejets vers la rivière au lieu de les éloigner des habitants.",
+    "portee": "L’ingénieur Joseph Bazalgette organise un système de collecteurs qui intercepte ces écoulements. Des stations de pompage permettent de transporter les eaux usées vers l’aval. Cette infrastructure change aussi les berges, réaménagées au cours des travaux.",
+    "posterite": "L’épisode montre comment une nuisance rend visible un problème collectif longtemps différé. Le chantier relève autant de la décision publique et du financement que de la technique. Il contribue durablement à l’assainissement de Londres moderne.",
+    "anecdote": "On accusait alors volontiers les mauvaises odeurs de transmettre le choléra. La maladie se propage pourtant par l’eau contaminée. Une explication erronée du danger pouvait donc accompagner une transformation sanitaire efficace.",
+    "reference": {
+      "label": "Historic England, « The Great Stink », histoire du réseau de Bazalgette",
+      "url": "https://historicengland.org.uk/images-books/archive/collections/photographs/the-great-stink"
+    },
+    "sketch": {
+      "motif": "branches",
+      "caption": "Des ramifications rejoignent un collecteur qui éloigne les eaux usées."
+    },
+    "aliases": [
+      "Grande Puanteur",
+      "Great Stink"
+    ],
+    "pageId": 3161637,
+    "entity": "Q546233"
+  },
+  {
+    "title": "Le Doggerland",
+    "domain": "Histoire",
+    "source": "personnel",
+    "intro": [
+      "Sous la mer du Nord se trouvent des paysages où des êtres humains ont autrefois vécu.",
+      "Le Doggerland reliait la Grande-Bretagne à l’Europe continentale avant sa submersion progressive."
+    ],
+    "mecanisme": "Pendant les périodes glaciaires, une grande quantité d’eau reste enfermée dans les calottes de glace. Le niveau marin est plus bas et découvre des terres aujourd’hui sous les vagues. Avec le réchauffement et la fonte, la mer gagne progressivement sur ces espaces.",
+    "portee": "Ce territoire ne se réduit pas à un passage entre deux rivages. C’était un milieu habitable, avec des cours d’eau et des ressources. Le reconstituer permet de replacer les déplacements humains dans une géographie très différente de nos cartes actuelles.",
+    "posterite": "Les chercheurs croisent notamment les relevés du sous-sol marin et les sédiments. Leurs modèles restituent des paysages disparus et guident de futures recherches archéologiques. Une carte des fonds peut ainsi devenir une carte d’anciens lieux de vie.",
+    "anecdote": "L’université de Bradford a présenté une simulation où le territoire se réduit en archipel, puis en île. Regarder la côte reculer aide à comprendre pourquoi une frontière terrestre familière peut être récente à l’échelle de la préhistoire.",
+    "reference": {
+      "label": "Université de Bradford, « Final days of Doggerland », simulation et recherches, 2025",
+      "url": "https://www.bradford.ac.uk/news/archive/2025/final-days-of-doggerland-interactive-map-and-animation.php"
+    },
+    "sketch": {
+      "motif": "couches",
+      "caption": "Une côte ancienne sous une ligne figurant le niveau actuel de la mer."
+    },
+    "aliases": [
+      "Doggerland"
+    ],
+    "pageId": 3467436,
+    "entity": "Q1138308"
+  },
+  {
+    "title": "La Pangée",
+    "domain": "Sciences",
+    "source": "personnel",
+    "intro": [
+      "Les continents actuels ont autrefois appartenu à un immense ensemble appelé Pangée.",
+      "Ce supercontinent s’est fragmenté au cours du temps géologique, ouvrant notamment le bassin de l’Atlantique."
+    ],
+    "mecanisme": "Les plaques de la surface terrestre se déplacent et entraînent les continents. Lorsqu’une région continentale s’étire, des fractures apparaissent et un rift peut s’ouvrir. Le magma remonte, produit de nouvelles roches et accompagne l’écartement des blocs. Une mer peut ensuite occuper la dépression.",
+    "portee": "La carte du monde représente donc un état provisoire. Des terres aujourd’hui séparées par un océan ont partagé une histoire géologique. Inversement, leurs marges actuelles résultent de transformations successives, et ne sont pas les contours immuables de pièces rigides.",
+    "posterite": "Reconstituer la Pangée permet de relier l’histoire des bassins océaniques à celle des continents. Le modèle replace des roches et des reliefs dans leur ancienne position. Il donne une échelle temporelle aux paysages que nous observons.",
+    "anecdote": "Le bord oriental de l’Amérique du Nord a d’abord été une zone de rupture. En s’éloignant du rift, il s’est refroidi et affaissé. Une marge aujourd’hui relativement calme peut ainsi conserver les traces d’un commencement mouvementé.",
+    "reference": {
+      "label": "US Geological Survey, « What was Pangea? », formation de l’Atlantique",
+      "url": "https://www.usgs.gov/faqs/what-was-pangea"
+    },
+    "sketch": {
+      "motif": "branches",
+      "caption": "Un bloc se sépare en fragments autour d’un océan qui s’ouvre."
+    },
+    "aliases": [
+      "Pangée",
+      "Pangea"
+    ],
+    "pageId": 99947,
+    "entity": "Q4398"
+  },
+  {
+    "title": "La ligne Wallace",
+    "domain": "Sciences",
+    "source": "personnel",
+    "intro": [
+      "Dans l’archipel malais, des îles proches peuvent abriter des animaux très différents.",
+      "La ligne Wallace matérialise une frontière biogéographique entre des faunes d’affinités asiatiques et australiennes."
+    ],
+    "mecanisme": "Le naturaliste Alfred Russel Wallace compare les animaux rencontrés au cours de ses voyages. Il remarque des changements marqués dans leur répartition. Tracer une ligne permet de rendre visible cette rupture, au lieu de supposer que la seule proximité géographique produit nécessairement des populations semblables.",
+    "portee": "La biogéographie étudie où vivent les organismes et pourquoi. Une répartition dépend des possibilités de déplacement et de l’histoire des milieux. Les mers et les terres jouent donc un rôle dans la formation des ensembles vivants que décrit une carte.",
+    "posterite": "Wallace est aussi arrivé indépendamment de Darwin à l’idée de sélection naturelle. Ses observations rappellent que les collections, les voyages et la comparaison des lieux ont participé à la construction de la biologie évolutive.",
+    "anecdote": "Avant ses recherches dans l’archipel malais, Wallace a perdu presque toutes ses collections amazoniennes dans l’incendie de son navire. Il a néanmoins organisé une nouvelle expédition. Quelques dessins sauvés du naufrage sont conservés au musée de Londres.",
+    "reference": {
+      "label": "Natural History Museum, « Who was Alfred Russel Wallace? », voyages et frontière des faunes",
+      "url": "https://www.nhm.ac.uk/discover/who-was-alfred-russel-wallace.html"
+    },
+    "sketch": {
+      "motif": "fil",
+      "caption": "Une ligne sépare deux groupes d’îles et leurs animaux."
+    },
+    "aliases": [
+      "Ligne Wallace"
+    ],
+    "pageId": 1150968,
+    "entity": "Q210746"
+  },
+  {
+    "title": "Les cycles de Milankovitch",
+    "domain": "Sciences",
+    "source": "personnel",
+    "intro": [
+      "La Terre ne tourne pas autour du Soleil avec une géométrie parfaitement fixe.",
+      "Les cycles de Milankovitch décrivent des variations lentes qui modifient la répartition de l’énergie solaire reçue."
+    ],
+    "mecanisme": "Trois paramètres interviennent : la forme de l’orbite, l’inclinaison de l’axe terrestre et l’orientation de cet axe. Leurs variations changent notamment l’intensité des saisons selon les latitudes. Elles se combinent sur des dizaines de milliers d’années, plutôt que de former une unique horloge climatique.",
+    "portee": "La survie de la neige en été compte pour la croissance des calottes glaciaires. Une modification de l’ensoleillement peut amorcer une évolution, ensuite amplifiée ou atténuée par d’autres processus. Les glaces et les gaz atmosphériques participent à ces rétroactions.",
+    "posterite": "Cette théorie relie la mécanique céleste aux archives du climat. Elle aide à comprendre les alternances glaciaires, sans expliquer à elle seule chaque détail des changements passés. Son échelle de temps doit être distinguée de celle du réchauffement actuel.",
+    "anecdote": "L’inclinaison de l’axe varie suivant un cycle d’environ quarante et un mille ans. Une toupie inclinée constitue un aide-mémoire utile, à condition de ne pas confondre inclinaison et changement d’orientation.",
+    "reference": {
+      "label": "NASA, « Milankovitch (Orbital) Cycles and Their Role in Earth’s Climate »",
+      "url": "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/"
+    },
+    "sketch": {
+      "motif": "cycle",
+      "caption": "Une orbite et un axe incliné rappellent les mouvements combinés."
+    },
+    "aliases": [
+      "Cycles de Milankovitch",
+      "Paramètres de Milanković"
+    ],
+    "pageId": 125363,
+    "entity": "Q211446"
+  },
+  {
+    "title": "L’effet Leidenfrost",
+    "domain": "Sciences",
+    "source": "personnel",
+    "intro": [
+      "Sur une surface suffisamment chaude, une goutte peut glisser au lieu de disparaître immédiatement.",
+      "L’effet Leidenfrost se produit lorsqu’une couche de vapeur sépare le liquide du solide."
+    ],
+    "mecanisme": "La partie inférieure de la goutte se vaporise rapidement. La vapeur formée soutient le liquide et s’échappe sur les côtés. Cette couche limite le contact direct avec la surface. Elle est continuellement alimentée par l’évaporation de la goutte, qui finit donc par disparaître.",
+    "portee": "Une surface plus chaude ne garantit pas toujours un refroidissement plus efficace par un liquide. Le film de vapeur peut réduire les échanges thermiques. Comprendre sa formation importe ainsi pour les techniques de refroidissement et pour la manipulation de petites quantités de liquide.",
+    "posterite": "Les chercheurs étudient la forme et les mouvements de ce coussin. La goutte peut osciller, se déformer ou se déplacer. Un phénomène facile à observer ouvre ainsi sur des problèmes complexes de mécanique des fluides et de transfert de chaleur.",
+    "anecdote": "Certaines expériences montrent des gouttes qui rebondissent spontanément, comme sur un minuscule trampoline. Leur support n’est pourtant ni un ressort ni une membrane : c’est la vapeur qu’elles produisent elles-mêmes au-dessus de la surface chaude.",
+    "reference": {
+      "label": "« Leidenfrost droplet trampolining », Nature Communications, 2021",
+      "url": "https://www.nature.com/articles/s41467-021-21981-z"
+    },
+    "sketch": {
+      "motif": "couches",
+      "caption": "Une goutte repose sur une fine couche de vapeur au-dessus du solide."
+    },
+    "aliases": [
+      "Effet Leidenfrost"
+    ],
+    "pageId": 800963,
+    "entity": "Q654136"
+  },
+  {
+    "title": "Le gène FOXP2",
+    "domain": "Sciences",
+    "source": "personnel",
+    "intro": [
+      "FOXP2 est souvent présenté trop rapidement comme le gène du langage.",
+      "Il fournit en réalité les instructions d’une protéine qui régule l’activité d’autres gènes."
+    ],
+    "mecanisme": "La protéine agit comme un facteur de transcription : elle se fixe à l’ADN et contribue à contrôler quels gènes sont actifs. Elle intervient dans plusieurs tissus, dont le cerveau. Son rôle concerne notamment le fonctionnement et l’adaptation des connexions entre neurones.",
+    "portee": "Certaines variations de FOXP2 perturbent le développement de la parole et du langage. Étudier ces situations aide à comprendre des mécanismes biologiques nécessaires à ces capacités. Cela ne signifie pas qu’un seul gène suffise à produire une langue ou à déterminer tout apprentissage.",
+    "posterite": "Le cas montre comment passer d’un trouble observé à une recherche sur des réseaux de régulation. Un facteur biologique peut être important sans constituer une explication complète. Le raccourci médiatique cache alors les interactions que les chercheurs tentent précisément de démêler.",
+    "anecdote": "FOXP2 se situe sur le chromosome sept. Quand une modification touche aussi des gènes voisins, les conséquences peuvent dépasser celles d’une variation limitée à FOXP2. Le contexte génétique compte donc autant que le nom retenu dans un titre.",
+    "reference": {
+      "label": "MedlinePlus Genetics, « FOXP2 gene », fonction et variations génétiques",
+      "url": "https://medlineplus.gov/genetics/gene/foxp2/"
+    },
+    "sketch": {
+      "motif": "branches",
+      "caption": "Un régulateur se ramifie vers plusieurs gènes : une action en réseau."
+    },
+    "aliases": [
+      "FOXP2",
+      "Forkhead box P2",
+      "Protéine Forkhead-P2"
+    ],
+    "pageId": 6056355,
+    "entity": "Q227241"
+  },
+  {
+    "title": "La machine de Babbage",
+    "domain": "Sciences",
+    "source": "personnel",
+    "intro": [
+      "Au dix-neuvième siècle, Charles Babbage imagine des machines capables d’effectuer automatiquement des calculs.",
+      "Sa machine à différences transforme une méthode mathématique en mouvements de roues dentées."
+    ],
+    "mecanisme": "Pour certaines suites de nombres, les écarts successifs présentent une régularité. La méthode des différences finies permet alors de prolonger les valeurs par des additions répétées. Des engrenages exécutent ces opérations : une organisation mathématique réduit ainsi la complexité du mécanisme à construire.",
+    "portee": "Le projet vise notamment la production de tables numériques. Automatiser les étapes doit limiter les erreurs de calcul manuel. L’idée centrale est d’inscrire une procédure répétitive dans une machine, au lieu de demander à une personne de recommencer chaque opération.",
+    "posterite": "Il faut distinguer cette machine du projet de machine analytique, plus général. Les deux appartiennent à l’histoire du calcul mécanique, mais ne remplissent pas le même rôle. Leur étude éclaire les liens entre algorithmes, représentation des nombres et contraintes matérielles.",
+    "anecdote": "Pour la suite des carrés, un, quatre, neuf, seize, les premiers écarts sont trois, cinq, sept. Les écarts entre ces écarts valent toujours deux. Une simple régularité devient ainsi le moteur d’une longue suite de calculs.",
+    "reference": {
+      "label": "Computer History Museum, « How it Works », principe des machines à différences",
+      "url": "https://www.computerhistory.org/babbage/howitworks"
+    },
+    "sketch": {
+      "motif": "grille",
+      "caption": "Trois colonnes alignent les valeurs, leurs écarts, puis les écarts des écarts."
+    },
+    "aliases": [
+      "Machine à différences",
+      "Machine à différences de Babbage"
+    ],
+    "pageId": 9239158,
+    "entity": "Q628007"
+  },
+  {
+    "title": "Le syndrome NIMBY (« Not In My Backyard »)",
+    "domain": "Société",
+    "source": "personnel",
+    "intro": [
+      "NIMBY signifie « pas dans mon jardin » et désigne une opposition à l’implantation locale d’un projet.",
+      "L’expression met en lumière la tension entre un bénéfice collectif annoncé et des nuisances concentrées sur certains habitants."
+    ],
+    "mecanisme": "Un équipement peut servir un vaste territoire tout en modifiant fortement la vie de ses voisins. Bruit, paysage ou risques perçus suscitent alors des contestations. La localisation répartit donc les avantages et les contraintes de manière inégale, ce qui alimente le conflit.",
+    "portee": "Qualifier une mobilisation de NIMBY ne suffit pas à juger ses arguments. Les riverains peuvent aussi discuter l’utilité du projet, son coût ou ses conséquences environnementales. Réduire leur position à un simple égoïsme empêche d’examiner ces désaccords.",
+    "posterite": "La notion intervient dans les débats sur les infrastructures et la participation citoyenne. Elle invite à regarder qui décide, qui bénéficie et qui supporte les effets. Ces questions aident à organiser une discussion concrète sur les choix possibles.",
+    "anecdote": "En 2023, la Commission d’enrichissement de la langue française recommande « non au projet ici », abrégé NAPI. Elle distingue cette attitude de « ni ici, ni ailleurs », NINA, qui conteste le projet quel que soit son emplacement.",
+    "reference": {
+      "label": "Sénat, Décider en 2017 ; Journal officiel, recommandation NIMBY et NIABY, 2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047614855"
+    },
+    "sketch": {
+      "motif": "equilibre",
+      "caption": "Une balance oppose les bénéfices partagés aux nuisances locales."
+    },
+    "aliases": [
+      "NIMBY",
+      "Syndrome NIMBY"
+    ]
   }
 ]
