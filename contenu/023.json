@@ -1,0 +1,29 @@
+{
+  "title": "La machine de Babbage",
+  "domain": "Sciences",
+  "source": "personnel",
+  "intro": [
+    "Au dix-neuvième siècle, Charles Babbage imagine des machines capables d’effectuer automatiquement des calculs.",
+    "Sa machine à différences transforme une méthode mathématique en mouvements de roues dentées."
+  ],
+  "mecanisme": "Pour certaines suites de nombres, les écarts successifs présentent une régularité. La méthode des différences finies permet alors de prolonger les valeurs par des additions répétées. Des engrenages exécutent ces opérations : une organisation mathématique réduit ainsi la complexité du mécanisme à construire.",
+  "portee": "Le projet vise notamment la production de tables numériques. Automatiser les étapes doit limiter les erreurs de calcul manuel. L’idée centrale est d’inscrire une procédure répétitive dans une machine, au lieu de demander à une personne de recommencer chaque opération.",
+  "posterite": "Il faut distinguer cette machine du projet de machine analytique, plus général. Les deux appartiennent à l’histoire du calcul mécanique, mais ne remplissent pas le même rôle. Leur étude éclaire les liens entre algorithmes, représentation des nombres et contraintes matérielles.",
+  "anecdote": "Pour la suite des carrés, un, quatre, neuf, seize, les premiers écarts sont trois, cinq, sept. Les écarts entre ces écarts valent toujours deux. Une simple régularité devient ainsi le moteur d’une longue suite de calculs.",
+  "reference": {
+    "label": "Computer History Museum, « How it Works », principe des machines à différences",
+    "url": "https://www.computerhistory.org/babbage/howitworks"
+  },
+  "sketch": {
+    "motif": "grille",
+    "caption": "Trois colonnes alignent les valeurs, leurs écarts, puis les écarts des écarts."
+  },
+  "aliases": [
+    "Machine à différences",
+    "Machine à différences de Babbage"
+  ],
+  "pageId": 9239158,
+  "entity": "Q628007",
+  "date": "2026-12-08",
+  "number": 23
+}
