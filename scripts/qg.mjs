@@ -32,8 +32,8 @@ function html(title, relative, markup, description, interactive = false) {
   <title>${escapeHtml(title)}</title>
 ${interactive ? `  <link rel="stylesheet" href="${relative}tailwind.css">
   <script src="${relative}carnet.js" defer></script>
-  <script src="${relative}instagram.js?v=pastel-1" defer></script>
-` : ''}  <link rel="stylesheet" href="${relative}style.css?v=pastel-site-1">
+  <script type="module" src="${relative}instagram.js?v=tiktok-1"></script>
+` : ''}  <link rel="stylesheet" href="${relative}style.css?v=tiktok-1">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

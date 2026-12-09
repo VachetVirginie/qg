@@ -22,6 +22,8 @@ Chaque fiche affiche deux phrases d’accroche, trois points clés, une anecdote
 
 Sur une fiche, **Exporter pour Instagram** ouvre un aperçu de six cartes pastel de 1080 × 1350 pixels : présentation, mécanisme, portée, postérité, anecdote et référence, puis mémo récapitulatif. Les PNG sont téléchargeables à l’unité ou ensemble dans une archive ZIP. Sur les appareils qui prennent en charge le partage natif de fichiers, les six images peuvent aussi être envoyées ensemble au menu de partage.
 
+**Exporter pour TikTok** crée un diaporama vertical en 1080 × 1920 pixels : une accroche, des explications réparties en phrases complètes, une anecdote et un mémo avec sa référence. Le nombre de cartes dépend du texte (7 à 10 pour les fiches actuelles). Le contenu principal reste dans une zone centrale avec des marges pour l’interface TikTok. Les images se téléchargent à l’unité ou en ZIP ; leur publication sur TikTok se fait ensuite depuis l’application.
+
 ## Travail local
 
 Avec Node.js 24 et pnpm 10 :

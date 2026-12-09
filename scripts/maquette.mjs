@@ -35,6 +35,7 @@ export function tools() {
     </div>
     <button type="button" data-grid-toggle aria-pressed="false">Grille 5 mm</button>
     <button type="button" data-print>Exporter en PDF A5</button>
+    <button type="button" data-tiktok hidden>Exporter pour TikTok</button>
     <button type="button" data-instagram hidden>Exporter pour Instagram</button>
   </div>`
 }
@@ -44,7 +45,7 @@ export function instagramDialog() {
     <div class="instagram-head">
       <div>
         <h2 id="instagram-title">Carrousel Instagram</h2>
-        <p>6 cartes pastel · PNG · 1080 × 1350 px</p>
+        <p data-export-details>6 cartes pastel · PNG · 1080 × 1350 px</p>
       </div>
       <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
     </div>
