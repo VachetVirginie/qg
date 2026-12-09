@@ -35,7 +35,7 @@ export function tools() {
     </div>
     <button type="button" data-grid-toggle aria-pressed="false">Grille 5 mm</button>
     <button type="button" data-print>Exporter en PDF A5</button>
-    <button type="button" data-instagram hidden>Exporter pour Instagram <span aria-hidden="true">↗</span></button>
+    <button type="button" data-instagram hidden>Exporter pour Instagram</button>
   </div>`
 }
 

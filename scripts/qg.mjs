@@ -33,9 +33,10 @@ function html(title, relative, markup, description, interactive = false) {
 ${interactive ? `  <link rel="stylesheet" href="${relative}tailwind.css">
   <script src="${relative}carnet.js" defer></script>
   <script src="${relative}instagram.js?v=pastel-1" defer></script>
-` : ''}  <link rel="stylesheet" href="${relative}style.css?v=pastel-1">
+` : ''}  <link rel="stylesheet" href="${relative}style.css?v=pastel-site-1">
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 ${markup}
 </body>
 </html>
@@ -48,10 +49,10 @@ function homepage(fiches) {
           <span class="card-figure">${sketchSvg(fiche.sketch?.motif)}</span>
           <span class="eyebrow">#${displayNumber(fiche)}${fiche.domain ? ` · ${escapeHtml(fiche.domain)}` : ''}</span>
           <h3>${escapeHtml(fiche.title)}</h3>
-          <span class="card-bottom">${dateTag(fiche)} <span aria-hidden="true">↗</span></span>
+          <span class="card-bottom">${dateTag(fiche)}</span>
         </a></li>`
 
-  return html('QG — Carnets de culture générale', '', `<main class="shell collection">
+  return html('QG — Carnets de culture générale', '', `<main class="shell collection" id="contenu" tabindex="-1">
   <header class="masthead">
     <nav class="collection-nav" aria-label="Collection">
       <span class="wordmark" aria-hidden="true">QG</span>
@@ -74,7 +75,7 @@ function homepage(fiches) {
       <h2 id="latest-title">${escapeHtml(latest.title)}</h2>
       <p class="feature-date">${dateTag(latest)}</p>
       ${latest.intro ? `<p class="feature-excerpt">${escapeHtml(latest.intro[0])}</p>` : ''}
-      <a class="read-link" href="fiches/${identifier(latest)}.html">Lire la fiche <span aria-hidden="true">↗</span></a>
+      <a class="read-link" href="fiches/${identifier(latest)}.html">Lire la fiche</a>
     </div>
     <div class="featured-figure" aria-hidden="true">${sketchSvg(latest.sketch?.motif)}</div>
   </section>` : '<p>La collection accueillera bientôt sa première fiche.</p>'}
@@ -90,8 +91,8 @@ function homepage(fiches) {
 function fichePage(fiche) {
   if (fiche.intro) {
     validateFiche(fiche)
-    return html(`Fiche #${displayNumber(fiche)} — ${fiche.title} | QG`, '../', `<main class="shell reader carnet-reader">
-  <nav aria-label="Collection"><a class="back" href="../">← Toutes les fiches</a></nav>
+    return html(`Fiche #${displayNumber(fiche)} — ${fiche.title} | QG`, '../', `<main class="shell reader carnet-reader" id="contenu" tabindex="-1">
+  <nav aria-label="Collection"><a class="back" href="../">Toutes les fiches</a></nav>
   ${tools()}
   ${carnet(fiche, displayNumber(fiche))}
   ${instagramDialog()}
@@ -100,8 +101,8 @@ function fichePage(fiche) {
 
   const revisionUrl = new URL('/w/index.php', 'https://fr.wikipedia.org')
   revisionUrl.searchParams.set('oldid', fiche.revision)
-  return html(`Fiche #${identifier(fiche)} — ${fiche.title} | QG`, '../', `<main class="shell reader">
-  <nav aria-label="Collection"><a class="back" href="../">← Toutes les fiches</a></nav>
+  return html(`Fiche #${identifier(fiche)} — ${fiche.title} | QG`, '../', `<main class="shell reader" id="contenu" tabindex="-1">
+  <nav aria-label="Collection"><a class="back" href="../">Toutes les fiches</a></nav>
   <article class="sheet">
     <header>
       <p class="eyebrow">QG · Fiche #${identifier(fiche)}</p>

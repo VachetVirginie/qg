@@ -8,11 +8,12 @@
   <link rel="stylesheet" href="../tailwind.css">
   <script src="../carnet.js" defer></script>
   <script src="../instagram.js?v=pastel-1" defer></script>
-  <link rel="stylesheet" href="../style.css?v=pastel-1">
+  <link rel="stylesheet" href="../style.css?v=pastel-site-1">
 </head>
 <body>
-<main class="shell reader carnet-reader">
-  <nav aria-label="Collection"><a class="back" href="../">← Toutes les fiches</a></nav>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+<main class="shell reader carnet-reader" id="contenu" tabindex="-1">
+  <nav aria-label="Collection"><a class="back" href="../">Toutes les fiches</a></nav>
   <div class="carnet-tools flex flex-wrap items-center gap-2" hidden>
     <div class="theme-switch flex flex-wrap" role="group" aria-label="Thème de la fiche">
       <button type="button" data-theme-choice="paper" aria-pressed="true">Papier carnet</button>
@@ -20,7 +21,7 @@
     </div>
     <button type="button" data-grid-toggle aria-pressed="false">Grille 5 mm</button>
     <button type="button" data-print>Exporter en PDF A5</button>
-    <button type="button" data-instagram hidden>Exporter pour Instagram <span aria-hidden="true">↗</span></button>
+    <button type="button" data-instagram hidden>Exporter pour Instagram</button>
   </div>
   <article class="sheet carnet" data-fiche-number="11" data-fiche-domain="Mythologie">
     <header class="carnet-title">
