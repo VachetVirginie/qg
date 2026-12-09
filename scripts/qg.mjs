@@ -3,6 +3,7 @@ import { parseArgs } from 'node:util'
 import { validateFiche } from './carnet.mjs'
 import { curateFiche } from './curation.mjs'
 import { carnet, escapeHtml, instagramDialog, sketchSvg, tools } from './maquette.mjs'
+import { logoSvg } from '../brand.js'
 
 const root = new URL('../', import.meta.url)
 const content = new URL('contenu/', root)
@@ -30,10 +31,11 @@ function html(title, relative, markup, description, interactive = false) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(description)}">
   <title>${escapeHtml(title)}</title>
+  <link rel="icon" href="${relative}favicon.svg" type="image/svg+xml">
 ${interactive ? `  <link rel="stylesheet" href="${relative}tailwind.css">
   <script src="${relative}carnet.js" defer></script>
-  <script type="module" src="${relative}instagram.js?v=tiktok-2"></script>
-` : ''}  <link rel="stylesheet" href="${relative}style.css?v=tiktok-1">
+  <script type="module" src="${relative}instagram.js?v=editorial-1"></script>
+` : ''}  <link rel="stylesheet" href="${relative}style.css?v=editorial-1">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -52,10 +54,10 @@ function homepage(fiches) {
           <span class="card-bottom">${dateTag(fiche)}</span>
         </a></li>`
 
-  return html('QG — Carnets de culture générale', '', `<main class="shell collection" id="contenu" tabindex="-1">
+  return html('QG — La curiosité, au quotidien', '', `<main class="shell collection" id="contenu" tabindex="-1">
   <header class="masthead">
     <nav class="collection-nav" aria-label="Collection">
-      <span class="wordmark" aria-hidden="true">QG</span>
+      <a class="wordmark" href="./" aria-label="QG, accueil">${logoSvg}</a>
       <div>
         ${archive.length ? '<a href="#archives">Archives</a>' : ''}
         <a class="topics-link" href="https://github.com/VachetVirginie/qg/edit/main/sujets.txt">Ajouter des sujets sur GitHub</a>
@@ -63,28 +65,31 @@ function homepage(fiches) {
     </nav>
     <div class="collection-heading">
       <div>
-        <h1>Carnets de<br class="display-break"> <em>culture générale</em></h1>
-        <p class="intro">Une fiche par jour, à lire, recopier ou partager.</p>
+        <p class="eyebrow">La curiosité, au quotidien</p>
+        <h1>Une idée par jour.<br> <em>Un monde à découvrir.</em></h1>
+        <p class="intro">Votre rendez-vous de culture générale.<br>À découvrir en slides, à retenir et à transmettre.</p>
       </div>
       <p class="count"><strong>${fiches.length}</strong> ${fiches.length === 1 ? 'fiche' : 'fiches'}</p>
     </div>
   </header>
   ${latest ? `<section class="featured" aria-labelledby="latest-title">
     <div class="featured-copy">
-      <p class="eyebrow">Dernière fiche · #${displayNumber(latest)}${latest.domain ? ` · ${escapeHtml(latest.domain)}` : ''}</p>
+      <p class="eyebrow">À la une · #${displayNumber(latest)}${latest.domain ? ` · ${escapeHtml(latest.domain)}` : ''}</p>
       <h2 id="latest-title">${escapeHtml(latest.title)}</h2>
       <p class="feature-date">${dateTag(latest)}</p>
       ${latest.intro ? `<p class="feature-excerpt">${escapeHtml(latest.intro[0])}</p>` : ''}
-      <a class="read-link" href="fiches/${identifier(latest)}.html">Lire la fiche</a>
+      <a class="read-link" href="fiches/${identifier(latest)}.html">Découvrir le sujet <span aria-hidden="true">↗</span></a>
     </div>
     <div class="featured-figure" aria-hidden="true">${sketchSvg(latest.sketch?.motif)}</div>
   </section>` : '<p>La collection accueillera bientôt sa première fiche.</p>'}
   ${archive.length ? `<section class="archive" id="archives" aria-labelledby="archive-title">
-    <h2 id="archive-title">Fiches précédentes</h2>
+    <p class="eyebrow">La collection QG</p>
+    <h2 id="archive-title">La curiosité se cultive.</h2>
     <ul class="grid" role="list">
         ${archive.map(card).join('\n        ')}
     </ul>
   </section>` : ''}
+  <footer class="collection-footer"><span class="footer-mark">${logoSvg}</span><p>Une idée par jour. Une trace à partager.</p></footer>
 </main>`, 'Une fiche de culture générale en français chaque jour, au format A5.')
 }
 
@@ -92,7 +97,7 @@ function fichePage(fiche) {
   if (fiche.intro) {
     validateFiche(fiche)
     return html(`Fiche #${displayNumber(fiche)} — ${fiche.title} | QG`, '../', `<main class="shell reader carnet-reader" id="contenu" tabindex="-1">
-  <nav aria-label="Collection"><a class="back" href="../">Toutes les fiches</a></nav>
+  <nav class="reader-nav" aria-label="Collection"><a class="wordmark" href="../" aria-label="QG, accueil">${logoSvg}</a><a class="back" href="../">Toute la collection <span aria-hidden="true">↗</span></a></nav>
   ${tools()}
   ${carnet(fiche, displayNumber(fiche))}
   ${instagramDialog()}
@@ -140,4 +145,5 @@ if (subject || values.daily) {
   }
 }
 await writeFile(new URL('index.html', root), homepage(fiches))
+await writeFile(new URL('favicon.svg', root), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><rect width="220" height="220" rx="48" fill="#29143d"/><g fill="#f6f2ea" transform="translate(18 60)">${logoSvg.match(/<path[^>]+\/>/g).join('')}</g></svg>\n`)
 await Promise.all(fiches.map(fiche => writeFile(new URL(`${identifier(fiche)}.html`, pages), fichePage(fiche))))

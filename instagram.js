@@ -1,3 +1,5 @@
+import { palette, drawLogo } from './brand.js'
+
 const frenchSentences = new Intl.Segmenter('fr', { granularity: 'sentence' })
 const frenchWords = new Intl.Segmenter('fr', { granularity: 'word' })
 const normalizeTopic = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('fr')
@@ -88,7 +90,7 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
   context.save()
   context.beginPath()
   context.roundRect(x, y, width, height, height / 2)
-  context.fillStyle = '#7040a0'
+  context.fillStyle = palette.ink
   context.fill()
   context.font = `700 ${size}px ${family}`
   context.textAlign = 'left'
@@ -98,7 +100,7 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
   const right = metrics.actualBoundingBoxRight ?? metrics.width
   const ascent = metrics.actualBoundingBoxAscent ?? size * .8
   const descent = metrics.actualBoundingBoxDescent ?? size * .2
-  context.fillStyle = '#fffdf7'
+  context.fillStyle = palette.paper
   context.fillText(label, x + (width + left - right) / 2, y + (height + ascent - descent) / 2)
   context.restore()
 }
@@ -117,8 +119,9 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
   let serif = '"Cormorant Garamond", Georgia, serif'
   let sans = '"Plus Jakarta Sans", Arial, sans-serif'
   const colors = {
-    ink: '#29143d', paper: '#fffdf7', purple: '#7040a0', lavender: '#ecdafa',
-    mint: '#e3f2e7', blue: '#e3edfb', pink: '#fbe5ed', yellow: '#ffe78a', cream: '#fff5d9',
+    ...palette, purple: palette.ink, lavender: '#e7deeb',
+    mint: '#eee8df', blue: '#e7deeb', pink: '#f3e7dd',
+    yellow: palette.apricot, cream: '#f3e7dd',
   }
   const instagramDescriptions = ['L’essentiel', 'Le mécanisme', 'La portée', 'La postérité', 'L’anecdote', 'À retenir']
   let descriptions = instagramDescriptions
@@ -156,9 +159,6 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
     `${title}. ${anecdote} Pour aller plus loin : ${reference}. ${sourceUrl}`,
     `${title}. ${summaries.join(' ')} Référence : ${reference}. ${sourceUrl}`,
   ]
-  const normalized = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('fr').replace(/[^\p{Letter}\p{Number}]/gu, '')
-  const stopWords = new Set(['cette', 'celles', 'celui', 'comme', 'dans', 'depuis', 'leurs', 'notre', 'pour', 'selon', 'sujet', 'entre'])
-  const keywords = new Set(title.split(/[^\p{Letter}\p{Number}]+/u).map(normalized).filter(word => word.length > 4 && !stopWords.has(word)))
   const tiktokSlides = buildTikTokSlides({ title, intro, points, anecdote, reference, sourceUrl, caption: text('.sketch figcaption span') })
   let images
   let index = 0
@@ -212,175 +212,47 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
   }
 
   function paragraph(context, value, box, style = {}) {
-    const { size: preferred = 44, minSize = 30, weight = 600, leading = 1.32, color = colors.ink, highlight = false } = style
+    const { size: preferred = 44, minSize = 30, weight = 600, leading = 1.32, color = colors.ink, family = sans } = style
     for (let size = preferred; size >= minSize; size--) {
-      font(context, size, sans, weight)
+      font(context, size, family, weight)
       const lines = wrap(context, value, box.width)
       const step = size * leading
       if ((lines.length - 1) * step + size * 1.2 > box.height) continue
       lines.forEach((value, i) => {
         const y = box.y + i * step
-        if (highlight) {
-          let x = box.x
-          for (const word of value.split(' ')) {
-            const length = context.measureText(word).width
-            if (keywords.has(normalized(word))) rounded(context, colors.yellow, x - 3, y + size * .15, length + 6, size * 1.03, 10)
-            x += context.measureText(word + ' ').width
-          }
-        }
-        write(context, value, box.x, y, size, color, weight)
+        write(context, value, box.x, y, size, color, weight, family)
       })
       return { size, height: (lines.length - 1) * step + size * 1.2, lines }
     }
     throw new Error('Le texte ne tient pas dans l’image.')
   }
 
-  function pill(context, value, x, y, fill = colors.lavender, size = 27) {
-    font(context, size)
-    const w = context.measureText(value).width + 44
-    rounded(context, fill, x, y, w, size + 27, 24)
-    write(context, value, x + 22, y + 10, size)
-    return w
-  }
-
-  function rays(context, x, y, scale = 1) {
-    context.save()
-    context.translate(x, y)
-    context.scale(scale, scale)
-    context.strokeStyle = '#e9b830'
-    context.lineWidth = 10
-    context.lineCap = 'round'
-    for (const [a, b, c, d] of [[-25, -14, -48, -32], [-8, -31, -15, -59], [12, -30, 22, -56]]) {
+  // Les deux formats partagent la même composition, adaptée à leur zone de lecture.
+  function editorialBase(context, offset, total, isTikTok, dark) {
+    context.textBaseline = 'top'
+    context.fillStyle = dark ? colors.ink : colors.paper
+    context.fillRect(0, 0, width, height)
+    const x = isTikTok ? 88 : margin
+    const y = isTikTok ? 170 : 62
+    const foreground = dark ? colors.paper : colors.ink
+    drawLogo(context, x, y, 100, foreground)
+    write(context, 'LA CURIOSITÉ, AU QUOTIDIEN', x + 126, y + 20, 21, foreground, 600)
+    const footer = isTikTok ? 1570 : 1220
+    context.fillStyle = dark ? '#65506f' : colors.line
+    context.fillRect(x, footer - 24, isTikTok ? 808 : 936, 1)
+    write(context, 'Une idée à transmettre.', x, footer + 16, 25, foreground, 500)
+    drawPageBadge(context, `${offset + 1} / ${total}`, {
+      x: (isTikTok ? 896 : 1008) - 144, y: footer,
+      width: 144, height: 62, size: 28, family: sans,
+    })
+    // Un contour sur fond sombre conserve une capsule visible et la même géométrie.
+    if (dark) {
       context.beginPath()
-      context.moveTo(a, b)
-      context.lineTo(c, d)
+      context.roundRect((isTikTok ? 896 : 1008) - 144, footer, 144, 62, 31)
+      context.strokeStyle = '#a08baa'
+      context.lineWidth = 1
       context.stroke()
     }
-    context.restore()
-  }
-
-  const icons = {
-    book: ['M16 26Q42 12 64 28Q86 12 112 26V104Q87 91 64 107Q42 91 16 104Z', 'M64 28V107M28 37Q41 31 52 38M28 51Q41 45 52 52M28 65Q41 59 52 66M76 38Q89 31 101 37M76 52Q89 45 101 51M76 66Q89 59 101 65'],
-    bulb: ['M43 83C43 72 26 65 26 46A38 38 0 0 1 102 46C102 65 85 72 85 83Z', 'M45 94H83M48 105H80M56 115H72M57 81V62L47 50M71 81V62L81 50'],
-    target: ['M105 64A41 41 0 1 1 64 23M88 64A24 24 0 1 1 64 40', 'M64 64L108 20M88 20H108V40'],
-    branches: ['M64 106V60M24 24L64 60L104 24', 'M24 16A8 8 0 1 1 24 32A8 8 0 1 1 24 16M104 16A8 8 0 1 1 104 32A8 8 0 1 1 104 16'],
-    leaf: ['M30 98C17 46 53 18 105 19C108 68 89 106 38 94', 'M24 112L87 39M47 86L45 62M64 66L88 67'],
-  }
-
-  function icon(context, name, x, y, size, fill = colors.lavender) {
-    context.save()
-    context.translate(x, y)
-    context.scale(size / 128, size / 128)
-    context.lineJoin = 'round'
-    context.lineCap = 'round'
-    context.lineWidth = 4.5
-    context.fillStyle = fill
-    context.strokeStyle = colors.purple
-    for (const [i, path] of icons[name].entries()) {
-      const shape = new Path2D(path)
-      if (i === 0) context.fill(shape)
-      context.stroke(shape)
-    }
-    context.restore()
-  }
-
-  function base(context, position) {
-    context.textBaseline = 'top'
-    context.fillStyle = colors.paper
-    context.fillRect(0, 0, width, height)
-    context.save()
-    context.fillStyle = colors.lavender
-    context.beginPath()
-    context.ellipse(20, 1318, 205, 132, -.25, 0, Math.PI * 2)
-    context.ellipse(1080, 1285, 180, 145, .5, 0, Math.PI * 2)
-    context.fill()
-    context.restore()
-    write(context, 'QG', margin, 48, 49, colors.purple, 700, serif)
-    write(context, 'UNE IDÉE À RETENIR', 162, 65, 24, colors.purple)
-    context.textAlign = 'right'
-    write(context, `FICHE #${number}`, width - margin, 65, 23, colors.purple)
-    context.textAlign = 'left'
-    drawPageBadge(context, `${position} / ${descriptions.length}`, { x: 864, y: 1228, width: 144, height: 65, size: 29, family: sans })
-  }
-
-  function heading(context, value, y = 201, h = 213) {
-    return paragraph(context, value, { x: margin, y, width: width - 2 * margin, height: h }, { size: 100, minSize: 51, leading: 1.09, weight: 800, highlight: true })
-  }
-
-  function cover(context, sketch) {
-    base(context, 1)
-    pill(context, domain, margin, 145)
-    paragraph(context, title, { x: margin, y: 244, width: 936, height: 303 }, { size: 126, minSize: 56, weight: 800, leading: 1.09, highlight: true })
-    rounded(context, colors.lavender, 386, 566, 430, 222, 100)
-    icon(context, 'book', 164, 536, 286, colors.mint)
-    context.drawImage(sketch, 501, 594, 185, 148)
-    rays(context, 824, 586, 1.25)
-    pill(context, 'L’essentiel en bref', margin, 830, colors.yellow, 30)
-    rounded(context, colors.cream, margin, 913, 936, 282, 48)
-    paragraph(context, intro, { x: 112, y: 948, width: 856, height: 210 }, { size: 44, minSize: 30, highlight: true })
-  }
-
-  function detail(context, sketch, { position, heading: label, value, tag, color, symbol }) {
-    base(context, position)
-    pill(context, tag, margin, 145, color)
-    heading(context, label, 250, 212)
-    paragraph(context, title, { x: margin + 4, y: 475, width: 932, height: 91 }, { size: 30, minSize: 26, color: colors.purple, weight: 600, leading: 1.2 })
-    rounded(context, color, margin, 609, 936, 365, 46)
-    paragraph(context, value, { x: 114, y: 650, width: 852, height: 283 }, { size: 48, minSize: 32, leading: 1.32, highlight: true })
-    rays(context, 966, 602, .9)
-    if (position === 2) {
-      rounded(context, colors.lavender, 742, 1008, 266, 187, 48)
-      context.drawImage(sketch, 790, 1030, 170, 136)
-      paragraph(context, text('.sketch figcaption span'), { x: margin + 4, y: 1031, width: 618, height: 151 }, { size: 32, minSize: 27, color: colors.purple, weight: 600 })
-    } else {
-      icon(context, symbol, 781, 1003, 171, colors.lavender)
-      write(context, 'Le point clé', margin + 4, 1022, 28, colors.purple)
-      paragraph(context, sentences(value)[0], { x: margin + 4, y: 1072, width: 650, height: 135 }, { size: 30, minSize: 25, weight: 600, leading: 1.2 })
-    }
-  }
-
-  function memory(context) {
-    base(context, 5)
-    pill(context, 'Pour s’en souvenir', margin, 145, colors.pink)
-    heading(context, 'Le détail qui reste.', 250, 205)
-    icon(context, 'bulb', 786, 417, 180, colors.yellow)
-    rounded(context, colors.lavender, margin, 637, 936, 352, 46)
-    paragraph(context, anecdote, { x: 114, y: 679, width: 852, height: 267 }, { size: 46, minSize: 32, highlight: true })
-    pill(context, 'Pour aller plus loin', margin, 1032, colors.cream, 25)
-    paragraph(context, reference, { x: margin + 4, y: 1101, width: 926, height: 95 }, { size: 29, minSize: 25, leading: 1.2, weight: 500 })
-  }
-
-  function recap(context) {
-    base(context, 6)
-    pill(context, 'Le mémo QG', margin, 145)
-    heading(context, 'À retenir', 245, 124)
-    paragraph(context, title, { x: margin + 4, y: 393, width: 930, height: 112 }, { size: 40, minSize: 30, leading: 1.2, highlight: true })
-    const rows = [
-      { label: 'Le mécanisme', color: colors.mint, icon: 'branches' },
-      { label: 'La portée', color: colors.blue, icon: 'target' },
-      { label: 'La postérité', color: colors.pink, icon: 'leaf' },
-    ]
-    rows.forEach((row, i) => {
-      const y = 530 + i * 222
-      rounded(context, row.color, margin, y, 936, 205, 38)
-      icon(context, row.icon, 94, y + 33, 100, row.color)
-      write(context, row.label, 218, y + 22, 30)
-      paragraph(context, summaries[i], { x: 218, y: y + 68, width: 746, height: 125 }, { size: 31, minSize: 25, weight: 600, leading: 1.2, highlight: true })
-    })
-  }
-
-  function tiktokBase(context, position) {
-    context.textBaseline = 'top'
-    context.fillStyle = colors.paper
-    context.fillRect(0, 0, width, height)
-    context.fillStyle = colors.lavender
-    context.beginPath()
-    context.ellipse(70, 1900, 360, 250, -.2, 0, Math.PI * 2)
-    context.ellipse(1080, 1800, 250, 330, .4, 0, Math.PI * 2)
-    context.fill()
-    write(context, 'QG', 88, 174, 56, colors.purple, 700, serif)
-    write(context, `FICHE #${number} · ${domain.toLocaleUpperCase('fr')}`, 188, 192, 25, colors.purple)
-    drawPageBadge(context, `${position} / ${tiktokSlides.length}`, { x: 752, y: 170, width: 144, height: 62, family: sans })
   }
 
   function topicIllustration(context, sketch, x, y, w, h) {
@@ -439,7 +311,7 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
       context.beginPath()
       context.ellipse(414, 154, 256, 69, -.13, 0, Math.PI * 2)
       context.stroke()
-      context.fillStyle = '#7696bd'
+      context.fillStyle = colors.apricot
       context.beginPath()
       context.arc(414, 154, 48, 0, Math.PI * 2)
       context.fill()
@@ -453,41 +325,70 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
     context.restore()
   }
 
-  function tiktokCard(context, sketch, slide, offset) {
-    tiktokBase(context, offset + 1)
-    const box = { x: 88, width: 808 }
-    pill(context, slide.tag, box.x, 278, colors[slide.color] ?? colors.lavender, 28)
-    paragraph(context, slide.heading, { ...box, y: 380, height: slide.kind === 'cover' ? 350 : 250 }, { size: 90, minSize: 58, weight: 800, leading: 1.12, highlight: true })
+  function editorialCard(context, sketch, slide, offset, total, isTikTok) {
+    const dark = slide.kind === 'cover' || slide.kind === 'memory'
+    editorialBase(context, offset, total, isTikTok, dark)
+    const x = isTikTok ? 88 : margin
+    const w = isTikTok ? 808 : 936
+    const foreground = dark ? colors.paper : colors.ink
+    const tagY = isTikTok ? 285 : 156
+    const titleY = isTikTok ? 386 : 246
+    write(context, slide.tag.toLocaleUpperCase('fr'), x, tagY, 24, dark ? colors.apricot : colors.muted, 700)
+    const heading = slide.kind === 'cover' && !isTikTok ? title : slide.heading
+    paragraph(context, heading, { x, y: titleY, width: w, height: isTikTok ? 330 : 245 }, {
+      size: isTikTok ? 104 : 110, minSize: isTikTok ? 60 : 54,
+      weight: 700, family: serif, leading: .99, color: foreground,
+    })
     if (slide.kind === 'memo') {
+      const start = isTikTok ? 727 : 516
+      const step = isTikTok ? 205 : 184
       slide.items.forEach((value, i) => {
-        const y = 640 + i * 240
-        const fill = [colors.mint, colors.blue, colors.pink][i]
-        rounded(context, fill, box.x, y, box.width, 230, 36)
-        write(context, ['Mécanisme', 'Portée', 'Postérité'][i], 118, y + 20, 28)
-        paragraph(context, value, { x: 118, y: y + 67, width: 748, height: 153 }, { size: 36, minSize: 25, leading: 1.18, highlight: true })
+        const y = start + i * step
+        write(context, `0${i + 1}`, x, y + 4, 33, colors.ink, 700, serif)
+        context.fillStyle = colors.apricot
+        context.fillRect(x + 62, y + 3, 5, step - 33)
+        paragraph(context, value, { x: x + 96, y, width: w - 100, height: step - 30 }, {
+          size: isTikTok ? 36 : 35, minSize: 25, weight: 500, leading: 1.24,
+        })
       })
-      paragraph(context, slide.reference, { x: box.x, y: 1371, width: box.width, height: 130 }, { size: 29, minSize: 25, weight: 500, leading: 1.2 })
+      write(context, 'POUR ALLER PLUS LOIN', x, isTikTok ? 1400 : 1092, 22, colors.muted)
+      paragraph(context, slide.reference, { x, y: isTikTok ? 1450 : 1133, width: w, height: isTikTok ? 90 : 65 }, {
+        size: 27, minSize: 22, weight: 500, leading: 1.16,
+      })
       return
     }
     if (slide.kind === 'cover') {
-      paragraph(context, title, { ...box, y: 755, height: 130 }, { size: 38, minSize: 30, color: colors.purple, leading: 1.2 })
-      topicIllustration(context, sketch, box.x, 905, box.width, 235)
-      rounded(context, colors.cream, box.x, 1170, box.width, 360, 40)
-      paragraph(context, slide.body, { x: 122, y: 1205, width: 740, height: 290 }, { size: 48, minSize: 36, leading: 1.27, highlight: true })
+      if (isTikTok) paragraph(context, title, { x, y: 757, width: w, height: 93 }, {
+        size: 32, minSize: 27, weight: 500, color: colors.paper, leading: 1.15,
+      })
+      topicIllustration(context, sketch, x, isTikTok ? 889 : 525, w, isTikTok ? 240 : 212)
+      const bodyY = isTikTok ? 1172 : 780
+      rounded(context, colors.paper, x, bodyY, w, isTikTok ? 360 : 375, 24)
+      paragraph(context, slide.body, { x: x + 34, y: bodyY + 36, width: w - 68, height: isTikTok ? 287 : 302 }, {
+        size: isTikTok ? 47 : 43, minSize: 30, weight: 500, leading: 1.3,
+      })
       return
     }
-    const fill = colors[slide.color] ?? colors.lavender
-    rounded(context, fill, box.x, 706, box.width, 486, 44)
-    paragraph(context, slide.body, { x: 126, y: 751, width: 732, height: 394 }, { size: 55, minSize: 38, leading: 1.3, highlight: true })
-    if (slide.caption) {
-      context.drawImage(sketch, 96, 1260, 260, 208)
-      paragraph(context, slide.caption, { x: 407, y: 1265, width: 489, height: 238 }, { size: 35, minSize: 28, leading: 1.26, color: colors.purple })
-    } else if (slide.kind === 'memory') {
-      icon(context, 'bulb', 352, 1260, 230, colors.yellow)
-      rays(context, 650, 1315, 1.1)
-    } else {
-      topicIllustration(context, sketch, box.x, 1253, box.width, 260)
-    }
+    const bodyY = isTikTok ? 770 : 556
+    paragraph(context, slide.body, { x, y: bodyY, width: w, height: isTikTok ? 425 : 375 }, {
+      size: isTikTok ? 56 : 49, minSize: isTikTok ? 35 : 31,
+      leading: 1.32, weight: 500, color: foreground,
+    })
+    const visualY = isTikTok ? 1260 : 994
+    if (slide.kind === 'memory') {
+      context.fillStyle = colors.apricot
+      context.fillRect(x, visualY, 64, 5)
+      if (slide.reference) paragraph(context, slide.reference, {
+        x, y: visualY + 38, width: w, height: isTikTok ? 160 : 120,
+      }, { size: 28, minSize: 23, color: colors.paper, weight: 500, leading: 1.22 })
+      else write(context, 'Le savoir se transmet.', x, visualY + 58, 46, colors.apricot, 700, serif)
+    } else if (slide.caption) {
+      rounded(context, colors.lavender, x, visualY, 230, isTikTok ? 220 : 170, 22)
+      context.drawImage(sketch, x + 25, visualY + 8, 180, 144)
+      paragraph(context, slide.caption, { x: x + 270, y: visualY + 15, width: w - 270, height: isTikTok ? 210 : 160 }, {
+        size: 30, minSize: 25, weight: 500, leading: 1.25,
+      })
+    } else topicIllustration(context, sketch, x, visualY, w, isTikTok ? 245 : 170)
   }
 
   async function loadSketch() {
@@ -518,17 +419,18 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
       serif = 'Georgia, serif'
     }
     const sketch = await loadSketch()
-    const instagramDraw = [
-      cover,
-      (context, sketch) => detail(context, sketch, { position: 2, heading: 'Comment ça marche ?', value: points[0], tag: 'Le mécanisme', color: colors.mint, symbol: 'branches' }),
-      (context, sketch) => detail(context, sketch, { position: 3, heading: 'Pourquoi c’est important ?', value: points[1], tag: 'La portée', color: colors.blue, symbol: 'target' }),
-      (context, sketch) => detail(context, sketch, { position: 4, heading: 'Ce que ça change.', value: points[2], tag: 'La postérité', color: colors.pink, symbol: 'leaf' }),
-      memory,
-      recap,
+    const instagramSlides = [
+      { kind: 'cover', tag: domain, body: intro },
+      ...points.map((body, i) => ({
+        kind: 'detail', tag: ['Le mécanisme', 'La portée', 'La postérité'][i],
+        heading: ['Comment ça marche ?', 'Pourquoi c’est important ?', 'Ce que ça change.'][i],
+        body, caption: i === 0 ? text('.sketch figcaption span') : undefined,
+      })),
+      { kind: 'memory', tag: 'Le détail à raconter', heading: 'Une histoire à retenir.', body: anecdote, reference },
+      { kind: 'memo', tag: 'Le mémo QG', heading: 'Une idée à transmettre.', items: summaries, reference },
     ]
-    const draw = format === 'tiktok'
-      ? tiktokSlides.map((slide, i) => (context, sketch) => tiktokCard(context, sketch, slide, i))
-      : instagramDraw
+    const slides = format === 'tiktok' ? tiktokSlides : instagramSlides
+    const draw = slides.map((slide, i) => (context, sketch) => editorialCard(context, sketch, slide, i, slides.length, format === 'tiktok'))
     const files = []
     for (const [offset, render] of draw.entries()) {
       const canvas = document.createElement('canvas')
@@ -630,7 +532,7 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
     generating = true
     trigger.disabled = true
     if (tiktokTrigger) tiktokTrigger.disabled = true
-    status.textContent = isTikTok ? 'Préparation des cartes TikTok…' : 'Préparation des six cartes pastel…'
+    status.textContent = isTikTok ? 'Préparation des cartes TikTok…' : 'Préparation des cartes QG…'
     try {
       const files = await renderSlides(format)
       const entry = {

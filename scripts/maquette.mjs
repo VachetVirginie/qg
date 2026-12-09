@@ -45,7 +45,7 @@ export function instagramDialog() {
     <div class="instagram-head">
       <div>
         <h2 id="instagram-title">Carrousel Instagram</h2>
-        <p data-export-details>6 cartes pastel · PNG · 1080 × 1350 px</p>
+        <p data-export-details>6 cartes QG · PNG · 1080 × 1350 px</p>
       </div>
       <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
     </div>
