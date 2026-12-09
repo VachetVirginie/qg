@@ -39,8 +39,9 @@ time { color: var(--muted); font-size: .9rem; }
 .collection-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding-bottom: 1rem; }
 .collection-nav div { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
 .collection-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: .9rem; }
-.wordmark { display: inline-flex; align-items: center; width: 5.2rem; min-height: 3.25rem; color: var(--ink); text-decoration: none; }
-.wordmark svg { display: block; width: 100%; height: auto; }
+.wordmark { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .55rem; width: 15rem; min-height: 4.8rem; color: var(--ink); text-decoration: none; }
+.wordmark svg { display: block; width: 5.2rem; height: auto; }
+.brand-baseline { font: 500 .75rem/1.35 var(--sans); color: var(--ink); }
 .collection-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; padding-block: clamp(2rem, 6vw, 4rem); }
 .collection-heading h1 { font-size: clamp(2.9rem, 6.7vw, 5.6rem); letter-spacing: -.035em; line-height: .99; }
 .collection-heading h1 em { font-style: italic; color: var(--ink); }
@@ -169,7 +170,7 @@ time { color: var(--muted); font-size: .9rem; }
 .instagram-dialog button:disabled { opacity: .48; cursor: default; }
 .instagram-actions a { display: inline-flex; align-items: center; }
 .instagram-actions [data-zip], .instagram-actions [data-share] { background: var(--accent); color: var(--on-accent); }
-.reader-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+.reader-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
 .back { gap: .75rem; font-size: .85rem; }
 .collection-nav { border-bottom: 1px solid var(--line); }
 .collection-heading { padding-block: clamp(3rem, 7vw, 5.5rem); }

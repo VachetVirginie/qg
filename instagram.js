@@ -1,4 +1,4 @@
-import { palette, drawLogo } from './brand.js'
+import { palette, drawLogo, brandBaseline } from './brand.js?v=logo-four-1'
 
 const frenchSentences = new Intl.Segmenter('fr', { granularity: 'sentence' })
 const frenchWords = new Intl.Segmenter('fr', { granularity: 'word' })
@@ -205,10 +205,10 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
     const y = isTikTok ? 170 : 62
     const foreground = dark ? colors.paper : colors.ink
     drawLogo(context, x, y, 100, foreground)
-    if (offset === 0) write(context, 'LA CURIOSITÉ, AU QUOTIDIEN', x + 126, y + 20, 21, foreground, 600)
-    else paragraph(context, title, { x: x + 126, y: y + 2, width: (isTikTok ? 808 : 936) - 126, height: 88 }, {
-      size: 35, minSize: 24, weight: 700, leading: 1.12, color: foreground,
+    if (offset !== 0) paragraph(context, title, { x: x + 126, y: y + 2, width: (isTikTok ? 808 : 936) - 126, height: 60 }, {
+      size: 31, minSize: 22, weight: 700, leading: 1.05, color: foreground,
     })
+    write(context, brandBaseline, x, y + (isTikTok ? 72 : 65), 21, foreground, 500)
     const footer = isTikTok ? 1570 : 1220
     context.fillStyle = dark ? '#65506f' : colors.line
     context.fillRect(x, footer - 24, isTikTok ? 808 : 936, 1)

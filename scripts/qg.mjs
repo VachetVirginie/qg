@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util'
 import { validateFiche } from './carnet.mjs'
 import { curateFiche } from './curation.mjs'
 import { carnet, escapeHtml, instagramDialog, sketchSvg, tools } from './maquette.mjs'
-import { logoSvg } from '../brand.js'
+import { logoSvg, brandBaseline } from '../brand.js'
 
 const root = new URL('../', import.meta.url)
 const content = new URL('contenu/', root)
@@ -31,11 +31,11 @@ function html(title, relative, markup, description, interactive = false) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(description)}">
   <title>${escapeHtml(title)}</title>
-  <link rel="icon" href="${relative}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${relative}favicon.svg?v=logo-four-1" type="image/svg+xml">
 ${interactive ? `  <link rel="stylesheet" href="${relative}tailwind.css">
   <script src="${relative}carnet.js" defer></script>
-  <script type="module" src="${relative}instagram.js?v=editorial-2"></script>
-` : ''}  <link rel="stylesheet" href="${relative}style.css?v=editorial-1">
+  <script type="module" src="${relative}instagram.js?v=logo-four-1"></script>
+` : ''}  <link rel="stylesheet" href="${relative}style.css?v=logo-four-1">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -54,10 +54,10 @@ function homepage(fiches) {
           <span class="card-bottom">${dateTag(fiche)}</span>
         </a></li>`
 
-  return html('QG — La curiosité, au quotidien', '', `<main class="shell collection" id="contenu" tabindex="-1">
+  return html(`QG — ${brandBaseline}`, '', `<main class="shell collection" id="contenu" tabindex="-1">
   <header class="masthead">
     <nav class="collection-nav" aria-label="Collection">
-      <a class="wordmark" href="./" aria-label="QG, accueil">${logoSvg}</a>
+      <a class="wordmark" href="./" aria-label="QG, accueil">${logoSvg}<span class="brand-baseline">${brandBaseline}</span></a>
       <div>
         ${archive.length ? '<a href="#archives">Archives</a>' : ''}
         <a class="topics-link" href="https://github.com/VachetVirginie/qg/edit/main/sujets.txt">Ajouter des sujets sur GitHub</a>
@@ -65,7 +65,7 @@ function homepage(fiches) {
     </nav>
     <div class="collection-heading">
       <div>
-        <p class="eyebrow">La curiosité, au quotidien</p>
+        <p class="eyebrow">${brandBaseline}</p>
         <h1>Une idée par jour.<br> <em>Un monde à découvrir.</em></h1>
         <p class="intro">Votre rendez-vous de culture générale.<br>À découvrir en slides, à retenir et à transmettre.</p>
       </div>
@@ -89,7 +89,7 @@ function homepage(fiches) {
         ${archive.map(card).join('\n        ')}
     </ul>
   </section>` : ''}
-  <footer class="collection-footer"><span class="footer-mark">${logoSvg}</span><p>Une idée par jour. Une trace à partager.</p></footer>
+  <footer class="collection-footer"><span class="footer-mark">${logoSvg}</span><p>${brandBaseline}</p></footer>
 </main>`, 'Une fiche de culture générale en français chaque jour, au format A5.')
 }
 
@@ -97,7 +97,7 @@ function fichePage(fiche) {
   if (fiche.intro) {
     validateFiche(fiche)
     return html(`Fiche #${displayNumber(fiche)} — ${fiche.title} | QG`, '../', `<main class="shell reader carnet-reader" id="contenu" tabindex="-1">
-  <nav class="reader-nav" aria-label="Collection"><a class="wordmark" href="../" aria-label="QG, accueil">${logoSvg}</a><a class="back" href="../">Toute la collection <span aria-hidden="true">↗</span></a></nav>
+  <nav class="reader-nav" aria-label="Collection"><a class="wordmark" href="../" aria-label="QG, accueil">${logoSvg}<span class="brand-baseline">${brandBaseline}</span></a><a class="back" href="../">Toute la collection <span aria-hidden="true">↗</span></a></nav>
   ${tools()}
   ${carnet(fiche, displayNumber(fiche))}
   ${instagramDialog()}
