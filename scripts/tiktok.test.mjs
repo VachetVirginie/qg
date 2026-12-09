@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import test from 'node:test'
-import { buildTikTokSlides, splitTikTokText, tiktokWordCount, drawPageBadge } from '../instagram.js'
+import { buildTikTokSlides, tiktokWordCount, drawPageBadge } from '../instagram.js'
 
 const root = new URL('../', import.meta.url)
 const library = JSON.parse(await readFile(new URL('data/fiches-pretes.json', root), 'utf8'))
@@ -11,7 +11,7 @@ const archive = await Promise.all((await readdir(new URL('contenu/', root)))
 const fiches = [...archive.filter(fiche => fiche.intro), ...library]
 const wordsOnly = value => value.replace(/\s+/gu, ' ').trim()
 
-test('la découpe TikTok conserve toutes les phrases et tous les mots des fiches', () => {
+test('les six cartes conservent le texte complet, les sources et le sujet de chaque fiche', () => {
   for (const fiche of fiches) {
     const inputs = [fiche.intro.join(' '), fiche.mecanisme, fiche.portee, fiche.posterite, fiche.anecdote]
     const slides = buildTikTokSlides({
@@ -20,31 +20,28 @@ test('la découpe TikTok conserve toutes les phrases et tous les mots des fiches
     })
     assert.equal(wordsOnly(slides.filter(slide => slide.body).map(slide => slide.body).join(' ')), wordsOnly(inputs.join(' ')), fiche.title)
     assert.equal(slides[0].kind, 'cover')
+    assert.equal(slides[0].heading, fiche.title)
+    assert.ok(slides.every(slide => slide.title === fiche.title), fiche.title)
     assert.equal(slides.at(-1).kind, 'memo')
     assert.equal(slides.at(-1).reference, fiche.reference.label)
     assert.equal(slides.at(-1).sourceUrl, fiche.reference.url)
     assert.equal(slides.at(-1).items.length, 3)
-    assert.ok(slides.length >= 6 && slides.length <= 14, fiche.title)
+    assert.equal(slides.length, 6, fiche.title)
+    assert.ok(slides.filter(slide => slide.body).every(slide => tiktokWordCount(slide.body) <= 55), fiche.title)
   }
-})
-
-test('une phrase longue reste entière et ne déborde pas sur la carte suivante', () => {
-  const long = 'Cette phrase ' + 'garde son sens '.repeat(15) + 'jusqu’au point.'
-  const chunks = splitTikTokText(long + ' Une autre phrase commence ici.')
-  assert.equal(chunks[0], long)
-  assert.equal(chunks[1], 'Une autre phrase commence ici.')
-  assert.ok(tiktokWordCount(chunks[0]) > 35)
-})
-
-test('le découpage regroupe les phrases courtes dans la limite de 35 mots', () => {
-  const value = 'Chaque carte conserve une idée entière. '.repeat(20).trim()
-  assert.ok(splitTikTokText(value).every(chunk => tiktokWordCount(chunk) <= 35))
-  assert.equal(splitTikTokText(value).join(' '), value)
 })
 
 test('un sujet nouveau reçoit une accroche sans affirmation inventée', () => {
   const slides = buildTikTokSlides({ title: 'Un sujet encore inédit', intro: 'Une introduction.', points: ['Un mécanisme.', 'Une portée.', 'Une postérité.'], anecdote: 'Un détail.', reference: 'Une référence', sourceUrl: 'https://example.org/', caption: 'Un schéma.' })
-  assert.equal(slides[0].heading, 'Pourquoi s’intéresser à ce sujet ?')
+  assert.equal(slides[0].heading, 'Un sujet encore inédit')
+  assert.equal(slides[0].hook, 'Le sujet, expliqué simplement.')
+})
+
+test('une question d’accroche reste secondaire au nom du sujet', () => {
+  const slides = buildTikTokSlides({ title: 'Les Moires : les tisseuses du destin', intro: 'Une introduction.', points: ['Un mécanisme.', 'Une portée.', 'Une postérité.'], anecdote: 'Un détail.', reference: 'Une référence', sourceUrl: 'https://example.org/', caption: 'Un schéma.' })
+  assert.equal(slides[0].heading, 'Les Moires : les tisseuses du destin')
+  assert.equal(slides[0].hook, 'Qui tisse le fil du destin ?')
+  assert.equal(slides.length, 6)
 })
 
 

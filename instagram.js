@@ -41,49 +41,28 @@ export function tiktokWordCount(value) {
   return [...frenchWords.segment(value)].filter(word => word.isWordLike).length
 }
 
-// Les phrases restent complètes : une phrase de plus de 35 mots reste sur sa propre carte.
-export function splitTikTokText(value, targetWords = 35) {
-  const chunks = []
-  let current = ''
-  for (const { segment } of frenchSentences.segment(value)) {
-    const sentence = segment.trim()
-    if (!sentence) continue
-    if (current && tiktokWordCount(current + ' ' + sentence) > targetWords) {
-      chunks.push(current)
-      current = ''
-    }
-    current += (current ? ' ' : '') + sentence
-  }
-  if (current) chunks.push(current)
-  return chunks
-}
-
-export function buildTikTokSlides({ title, intro, points, anecdote, reference, sourceUrl, caption }) {
+// Une section éditoriale = une carte : le nombre de cartes ne dépend plus des phrases.
+export function buildTikTokSlides({ title, intro, points, anecdote, reference, sourceUrl, caption, domain }) {
   const normalizedTitle = normalizeTopic(title)
-  const hook = hookIdeas.find(([topic]) => normalizedTitle.includes(topic))?.[1] ?? 'Pourquoi s’intéresser à ce sujet ?'
-  const introduction = splitTikTokText(intro)
-  const slides = [{ kind: 'cover', tag: 'Une idée à découvrir', heading: hook, body: introduction[0], title }]
-  for (const body of introduction.slice(1)) slides.push({ kind: 'detail', tag: 'L’essentiel', heading: 'Pour commencer.', body })
+  const hook = hookIdeas.find(([topic]) => normalizedTitle.includes(topic))?.[1] ?? 'Le sujet, expliqué simplement.'
   const sections = [
-    { tag: 'Le mécanisme', heading: 'Comment ça marche ?', color: 'mint' },
-    { tag: 'La portée', heading: 'Pourquoi c’est important ?', color: 'blue' },
-    { tag: 'La postérité', heading: 'Ce que ça change.', color: 'pink' },
+    { tag: 'Le mécanisme', heading: 'Comment ça marche ?' },
+    { tag: 'La portée', heading: 'Pourquoi c’est important ?' },
+    { tag: 'La postérité', heading: 'Ce que ça change.' },
   ]
-  points.forEach((value, i) => {
-    const chunks = splitTikTokText(value)
-    chunks.forEach((body, j) => slides.push({
-      kind: 'detail', ...sections[i], body,
-      tag: sections[i].tag + (chunks.length > 1 ? ` · ${j + 1}/${chunks.length}` : ''),
-      caption: i === 0 && j === chunks.length - 1 ? caption : undefined,
-    }))
-  })
-  for (const body of splitTikTokText(anecdote)) slides.push({ kind: 'memory', tag: 'Le détail à raconter', heading: 'Tu t’en souviendras.', body, color: 'lavender' })
-  slides.push({
-    kind: 'memo', tag: 'À sauvegarder', heading: 'L’essentiel à garder.',
-    items: points.map(value => [...frenchSentences.segment(value)][0].segment.trim()),
-    reference, sourceUrl,
-  })
-  return slides
+  return [
+    { kind: 'cover', tag: domain ?? 'Culture générale', heading: title, hook, body: intro, title },
+    ...points.map((body, i) => ({
+      kind: 'detail', ...sections[i], body, title,
+      caption: i === 0 ? caption : undefined,
+    })),
+    { kind: 'memory', tag: 'Le détail à raconter', heading: 'Une histoire à retenir.', body: anecdote, title },
+    {
+      kind: 'memo', tag: 'À retenir et à partager', heading: 'L’essentiel à retenir.', title,
+      items: points.map(value => [...frenchSentences.segment(value)][0].segment.trim()),
+      reference, sourceUrl,
+    },
+  ]
 }
 
 export function drawPageBadge(context, label, { x, y, width, height, size = 28, family = 'Arial, sans-serif' }) {
@@ -148,18 +127,8 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
   const anecdote = text('.anecdote p')
   const reference = text('.reference a')
   const sourceUrl = article.querySelector('.reference a').href
-  const segmenter = new Intl.Segmenter('fr', { granularity: 'sentence' })
-  const sentences = value => [...segmenter.segment(value)].map(item => item.segment.trim())
-  const summaries = points.map(value => sentences(value)[0])
-  const slideText = [
-    `${title}. ${intro}`,
-    `${title}. Mécanisme. ${points[0]} ${text('.sketch figcaption span')}`,
-    `${title}. Portée. ${points[1]}`,
-    `${title}. Postérité. ${points[2]}`,
-    `${title}. ${anecdote} Pour aller plus loin : ${reference}. ${sourceUrl}`,
-    `${title}. ${summaries.join(' ')} Référence : ${reference}. ${sourceUrl}`,
-  ]
-  const tiktokSlides = buildTikTokSlides({ title, intro, points, anecdote, reference, sourceUrl, caption: text('.sketch figcaption span') })
+  const tiktokSlides = buildTikTokSlides({ title, intro, points, anecdote, reference, sourceUrl, caption: text('.sketch figcaption span'), domain })
+  const slideText = tiktokSlides.map(slide => [slide.title, slide.heading !== slide.title ? slide.heading : '', slide.hook, slide.body, ...(slide.items ?? []), slide.caption, slide.reference, slide.sourceUrl].filter(Boolean).join(' '))
   let images
   let index = 0
   let generating = false
@@ -236,11 +205,14 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
     const y = isTikTok ? 170 : 62
     const foreground = dark ? colors.paper : colors.ink
     drawLogo(context, x, y, 100, foreground)
-    write(context, 'LA CURIOSITÉ, AU QUOTIDIEN', x + 126, y + 20, 21, foreground, 600)
+    if (offset === 0) write(context, 'LA CURIOSITÉ, AU QUOTIDIEN', x + 126, y + 20, 21, foreground, 600)
+    else paragraph(context, title, { x: x + 126, y: y + 2, width: (isTikTok ? 808 : 936) - 126, height: 88 }, {
+      size: 35, minSize: 24, weight: 700, leading: 1.12, color: foreground,
+    })
     const footer = isTikTok ? 1570 : 1220
     context.fillStyle = dark ? '#65506f' : colors.line
     context.fillRect(x, footer - 24, isTikTok ? 808 : 936, 1)
-    write(context, 'Une idée à transmettre.', x, footer + 16, 25, foreground, 500)
+    write(context, offset === total - 1 ? 'Partage cette découverte.' : 'Une idée à transmettre.', x, footer + 16, 25, foreground, 500)
     drawPageBadge(context, `${offset + 1} / ${total}`, {
       x: (isTikTok ? 896 : 1008) - 144, y: footer,
       width: 144, height: 62, size: 28, family: sans,
@@ -334,9 +306,9 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
     const tagY = isTikTok ? 285 : 156
     const titleY = isTikTok ? 386 : 246
     write(context, slide.tag.toLocaleUpperCase('fr'), x, tagY, 24, dark ? colors.apricot : colors.muted, 700)
-    const heading = slide.kind === 'cover' && !isTikTok ? title : slide.heading
+    const heading = slide.kind === 'cover' ? title : slide.heading
     paragraph(context, heading, { x, y: titleY, width: w, height: isTikTok ? 330 : 245 }, {
-      size: isTikTok ? 104 : 110, minSize: isTikTok ? 60 : 54,
+      size: slide.kind === 'cover' ? (isTikTok ? 144 : 154) : (isTikTok ? 104 : 110), minSize: isTikTok ? 60 : 54,
       weight: 700, family: serif, leading: .99, color: foreground,
     })
     if (slide.kind === 'memo') {
@@ -358,10 +330,10 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
       return
     }
     if (slide.kind === 'cover') {
-      if (isTikTok) paragraph(context, title, { x, y: 757, width: w, height: 93 }, {
-        size: 32, minSize: 27, weight: 500, color: colors.paper, leading: 1.15,
+      paragraph(context, slide.hook, { x, y: isTikTok ? 757 : 510, width: w, height: isTikTok ? 110 : 94 }, {
+        size: isTikTok ? 43 : 36, minSize: 29, weight: 600, color: colors.apricot, leading: 1.18,
       })
-      topicIllustration(context, sketch, x, isTikTok ? 889 : 525, w, isTikTok ? 240 : 212)
+      topicIllustration(context, sketch, x, isTikTok ? 902 : 625, w, isTikTok ? 225 : 150)
       const bodyY = isTikTok ? 1172 : 780
       rounded(context, colors.paper, x, bodyY, w, isTikTok ? 360 : 375, 24)
       paragraph(context, slide.body, { x: x + 34, y: bodyY + 36, width: w - 68, height: isTikTok ? 287 : 302 }, {
@@ -419,17 +391,7 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
       serif = 'Georgia, serif'
     }
     const sketch = await loadSketch()
-    const instagramSlides = [
-      { kind: 'cover', tag: domain, body: intro },
-      ...points.map((body, i) => ({
-        kind: 'detail', tag: ['Le mécanisme', 'La portée', 'La postérité'][i],
-        heading: ['Comment ça marche ?', 'Pourquoi c’est important ?', 'Ce que ça change.'][i],
-        body, caption: i === 0 ? text('.sketch figcaption span') : undefined,
-      })),
-      { kind: 'memory', tag: 'Le détail à raconter', heading: 'Une histoire à retenir.', body: anecdote, reference },
-      { kind: 'memo', tag: 'Le mémo QG', heading: 'Une idée à transmettre.', items: summaries, reference },
-    ]
-    const slides = format === 'tiktok' ? tiktokSlides : instagramSlides
+    const slides = tiktokSlides
     const draw = slides.map((slide, i) => (context, sketch) => editorialCard(context, sketch, slide, i, slides.length, format === 'tiktok'))
     const files = []
     for (const [offset, render] of draw.entries()) {
@@ -507,7 +469,7 @@ export function drawPageBadge(context, label, { x, y, width, height, size = 28, 
     opener = button
     const isTikTok = format === 'tiktok'
     descriptions = isTikTok ? tiktokSlides.map(slide => slide.tag) : instagramDescriptions
-    activeText = isTikTok ? tiktokSlides.map(slide => [slide.heading, slide.body, ...(slide.items ?? []), slide.caption, slide.reference, slide.sourceUrl].filter(Boolean).join(' ')) : slideText
+    activeText = slideText
     dialog.querySelector('#instagram-title').textContent = isTikTok ? 'Diaporama TikTok' : 'Carrousel Instagram'
     dialog.querySelector('[data-export-details]').textContent = `${descriptions.length} cartes · PNG · 1080 × ${isTikTok ? 1920 : 1350} px`
     image.height = isTikTok ? 1920 : 1350
