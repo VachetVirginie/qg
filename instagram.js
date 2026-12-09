@@ -84,6 +84,25 @@ export function buildTikTokSlides({ title, intro, points, anecdote, reference, s
   return slides
 }
 
+export function drawPageBadge(context, label, { x, y, width, height, size = 28, family = 'Arial, sans-serif' }) {
+  context.save()
+  context.beginPath()
+  context.roundRect(x, y, width, height, height / 2)
+  context.fillStyle = '#7040a0'
+  context.fill()
+  context.font = `700 ${size}px ${family}`
+  context.textAlign = 'left'
+  context.textBaseline = 'alphabetic'
+  const metrics = context.measureText(label)
+  const left = metrics.actualBoundingBoxLeft ?? 0
+  const right = metrics.actualBoundingBoxRight ?? metrics.width
+  const ascent = metrics.actualBoundingBoxAscent ?? size * .8
+  const descent = metrics.actualBoundingBoxDescent ?? size * .2
+  context.fillStyle = '#fffdf7'
+  context.fillText(label, x + (width + left - right) / 2, y + (height + ascent - descent) / 2)
+  context.restore()
+}
+
 (() => {
   if (typeof document === 'undefined') return
   const trigger = document.querySelector('[data-instagram]')
@@ -281,9 +300,7 @@ export function buildTikTokSlides({ title, intro, points, anecdote, reference, s
     context.textAlign = 'right'
     write(context, `FICHE #${number}`, width - margin, 65, 23, colors.purple)
     context.textAlign = 'left'
-    write(context, 'VACHETVIRGINIE.GITHUB.IO/QG', margin, 1253, 21, colors.purple)
-    rounded(context, colors.purple, 864, 1228, 144, 65, 32)
-    write(context, `${position} / ${descriptions.length}`, 891, 1241, 29, colors.paper)
+    drawPageBadge(context, `${position} / ${descriptions.length}`, { x: 864, y: 1228, width: 144, height: 65, size: 29, family: sans })
   }
 
   function heading(context, value, y = 201, h = 213) {
@@ -363,8 +380,7 @@ export function buildTikTokSlides({ title, intro, points, anecdote, reference, s
     context.fill()
     write(context, 'QG', 88, 174, 56, colors.purple, 700, serif)
     write(context, `FICHE #${number} · ${domain.toLocaleUpperCase('fr')}`, 188, 192, 25, colors.purple)
-    rounded(context, colors.purple, 752, 170, 144, 62, 30)
-    write(context, `${position} / ${tiktokSlides.length}`, 774, 183, 28, colors.paper)
+    drawPageBadge(context, `${position} / ${tiktokSlides.length}`, { x: 752, y: 170, width: 144, height: 62, family: sans })
   }
 
   function topicIllustration(context, sketch, x, y, w, h) {

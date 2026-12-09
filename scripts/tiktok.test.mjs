@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import test from 'node:test'
-import { buildTikTokSlides, splitTikTokText, tiktokWordCount } from '../instagram.js'
+import { buildTikTokSlides, splitTikTokText, tiktokWordCount, drawPageBadge } from '../instagram.js'
 
 const root = new URL('../', import.meta.url)
 const library = JSON.parse(await readFile(new URL('data/fiches-pretes.json', root), 'utf8'))
@@ -45,4 +45,31 @@ test('le découpage regroupe les phrases courtes dans la limite de 35 mots', () 
 test('un sujet nouveau reçoit une accroche sans affirmation inventée', () => {
   const slides = buildTikTokSlides({ title: 'Un sujet encore inédit', intro: 'Une introduction.', points: ['Un mécanisme.', 'Une portée.', 'Une postérité.'], anecdote: 'Un détail.', reference: 'Une référence', sourceUrl: 'https://example.org/', caption: 'Un schéma.' })
   assert.equal(slides[0].heading, 'Pourquoi s’intéresser à ce sujet ?')
+})
+
+
+test('la pagination centre les glyphes, y compris les décomptes à deux chiffres', () => {
+  for (const [label, metrics] of [
+    ['1 / 6', { width: 60, actualBoundingBoxLeft: -2, actualBoundingBoxRight: 58, actualBoundingBoxAscent: 21, actualBoundingBoxDescent: 3 }],
+    ['10 / 10', { width: 106, actualBoundingBoxLeft: 1, actualBoundingBoxRight: 104, actualBoundingBoxAscent: 23, actualBoundingBoxDescent: 2 }],
+  ]) {
+    for (const box of [{ x: 864, y: 1228, width: 144, height: 65 }, { x: 752, y: 170, width: 144, height: 62 }]) {
+      let drawn
+      const context = {
+        save() {}, restore() {}, beginPath() {}, roundRect() {}, fill() {},
+        measureText: () => metrics,
+        fillText: (text, x, y) => { drawn = { text, x, y } },
+      }
+      drawPageBadge(context, label, box)
+      assert.equal(drawn.text, label)
+      const left = drawn.x - metrics.actualBoundingBoxLeft
+      const right = drawn.x + metrics.actualBoundingBoxRight
+      const top = drawn.y - metrics.actualBoundingBoxAscent
+      const bottom = drawn.y + metrics.actualBoundingBoxDescent
+      assert.equal((left + right) / 2, box.x + box.width / 2)
+      assert.equal((top + bottom) / 2, box.y + box.height / 2)
+      assert.ok(left >= box.x && right <= box.x + box.width)
+      assert.ok(top >= box.y && bottom <= box.y + box.height)
+    }
+  }
 })
