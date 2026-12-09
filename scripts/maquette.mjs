@@ -44,7 +44,7 @@ export function instagramDialog() {
     <div class="instagram-head">
       <div>
         <h2 id="instagram-title">Carrousel Instagram</h2>
-        <p>3 images PNG · 1080 × 1350 px</p>
+        <p>6 cartes pastel · PNG · 1080 × 1350 px</p>
       </div>
       <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
     </div>
@@ -52,15 +52,19 @@ export function instagramDialog() {
     <div class="instagram-preview" hidden>
       <img width="1080" height="1350" alt="">
       <div class="instagram-nav" role="group" aria-label="Images du carrousel">
-        <button type="button" data-previous aria-label="Image précédente">←</button>
+        <button type="button" data-previous aria-label="Image précédente">Précédente</button>
         <span data-slide-label aria-live="polite" aria-atomic="true"></span>
-        <button type="button" data-next aria-label="Image suivante">→</button>
+        <button type="button" data-next aria-label="Image suivante">Suivante</button>
       </div>
       <div class="instagram-actions">
         <a data-download download>Télécharger ce PNG</a>
-        <a data-zip download>Télécharger les 3 (ZIP)</a>
-        <button type="button" data-share hidden>Partager les 3 images</button>
+        <a data-zip download>Télécharger les 6 (ZIP)</a>
+        <button type="button" data-share hidden>Partager les 6 images</button>
       </div>
+      <details class="instagram-transcript">
+        <summary>Lire le texte de cette image</summary>
+        <p data-slide-text></p>
+      </details>
     </div>
   </dialog>`
 }

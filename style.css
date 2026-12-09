@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light;
@@ -265,6 +265,10 @@ time { color: var(--muted); font-size: .9rem; }
 .instagram-preview img { display: block; width: min(100%, 21rem); height: auto; margin: .85rem auto .6rem; border-radius: .35rem; }
 .instagram-nav, .instagram-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .45rem; }
 .instagram-nav { margin-bottom: .55rem; }
+.instagram-transcript { margin-top: 1rem; font-size: 1rem; line-height: 1.6; }
+.instagram-transcript summary { cursor: pointer; font-weight: 700; }
+.instagram-transcript p { margin-top: .6rem; }
+.instagram-transcript summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .instagram-nav span { min-width: 8rem; text-align: center; font-size: .88rem; font-weight: 700; }
 .instagram-dialog button, .instagram-actions a {
   min-height: 2.75rem;
