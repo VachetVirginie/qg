@@ -32,8 +32,8 @@ function html(title, relative, markup, description, interactive = false) {
   <title>${escapeHtml(title)}</title>
 ${interactive ? `  <link rel="stylesheet" href="${relative}tailwind.css">
   <script src="${relative}carnet.js" defer></script>
-  <script src="${relative}instagram.js" defer></script>
-` : ''}  <link rel="stylesheet" href="${relative}style.css">
+  <script src="${relative}instagram.js?v=pastel-1" defer></script>
+` : ''}  <link rel="stylesheet" href="${relative}style.css?v=pastel-1">
 </head>
 <body>
 ${markup}
