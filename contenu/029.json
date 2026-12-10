@@ -1,0 +1,29 @@
+{
+  "title": "Les cycles de Milankovitch",
+  "domain": "Sciences",
+  "source": "personnel",
+  "intro": [
+    "La Terre ne tourne pas autour du Soleil avec une géométrie parfaitement fixe.",
+    "Les cycles de Milankovitch décrivent des variations lentes qui modifient la répartition de l’énergie solaire reçue."
+  ],
+  "mecanisme": "Trois paramètres interviennent : la forme de l’orbite, l’inclinaison de l’axe terrestre et l’orientation de cet axe. Leurs variations changent notamment l’intensité des saisons selon les latitudes. Elles se combinent sur des dizaines de milliers d’années, plutôt que de former une unique horloge climatique.",
+  "portee": "La survie de la neige en été compte pour la croissance des calottes glaciaires. Une modification de l’ensoleillement peut amorcer une évolution, ensuite amplifiée ou atténuée par d’autres processus. Les glaces et les gaz atmosphériques participent à ces rétroactions.",
+  "posterite": "Cette théorie relie la mécanique céleste aux archives du climat. Elle aide à comprendre les alternances glaciaires, sans expliquer à elle seule chaque détail des changements passés. Son échelle de temps doit être distinguée de celle du réchauffement actuel.",
+  "anecdote": "L’inclinaison de l’axe varie suivant un cycle d’environ quarante et un mille ans. Une toupie inclinée constitue un aide-mémoire utile, à condition de ne pas confondre inclinaison et changement d’orientation.",
+  "reference": {
+    "label": "NASA, « Milankovitch (Orbital) Cycles and Their Role in Earth’s Climate »",
+    "url": "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/"
+  },
+  "sketch": {
+    "motif": "cycle",
+    "caption": "Une orbite et un axe incliné rappellent les mouvements combinés."
+  },
+  "aliases": [
+    "Cycles de Milankovitch",
+    "Paramètres de Milanković"
+  ],
+  "pageId": 125363,
+  "entity": "Q211446",
+  "date": "2026-12-11",
+  "number": 29
+}
