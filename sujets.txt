@@ -482,3 +482,94 @@ Survivalisme | Les jeux vidéo de survie et le rôle de la rareté dans leurs m�
 Économie et société | Les groupes d’affinité et le débat sur la place des organisations permanentes
 Économie et société | David Graeber et la pratique du consensus dans les mouvements altermondialistes
 Économie et société | L’anarchisme dans la science-fiction et l’expérience sociale imaginée par Ursula K. Le Guin dans Les Dépossédés
+# Biais cognitifs du quotidien et phénomènes associés
+# Une notion par fiche, avec un exemple concret et les limites des résultats étudiés.
+# Heuristiques, biais de jugement, effets de mémoire et phénomènes d’attention sont à distinguer.
+# L’illusion de contrôle et l’effet de cadrage figurent déjà plus haut : ne pas les ajouter à nouveau.
+# Jugement et information
+Psychologie | Le biais de confirmation, quand on retient surtout ce qui conforte ses idées
+Psychologie | Le biais d’ancrage, quand le premier prix ou chiffre influence les suivants
+Psychologie | L’heuristique de disponibilité, quand un exemple marquant fausse notre estimation du risque
+Psychologie | L’heuristique de représentativité, quand un portrait type remplace les probabilités
+Psychologie | La négligence du taux de base, quand on oublie la fréquence réelle d’un événement
+Psychologie | L’erreur de conjonction et le problème de Linda
+Psychologie | L’insensibilité à la taille de l’échantillon, quand quelques exemples semblent suffire
+Psychologie | Le biais du survivant, quand on ne regarde que ceux qui ont réussi
+Psychologie | Le biais de sélection, quand les exemples observés ne représentent pas l’ensemble
+Psychologie | La corrélation illusoire, quand on croit voir un lien entre deux événements
+Psychologie | L’illusion des séries, quand on cherche un motif dans le hasard
+Psychologie | L’erreur du joueur, quand on croit qu’un résultat aléatoire doit se compenser
+Psychologie | L’illusion de fréquence ou phénomène Baader-Meinhof, quand un mot semble soudain partout
+Psychologie | L’effet de vérité illusoire, quand la répétition rend une affirmation plus crédible
+Psychologie | Le biais de croyance, quand la conclusion nous fait oublier la qualité du raisonnement
+Psychologie | La persévérance des croyances, quand une idée résiste à la réfutation
+Psychologie | Le biais d’information, quand on cherche des données qui ne changeront pas la décision
+Psychologie | Le biais de négativité, quand une mauvaise nouvelle pèse plus que plusieurs bonnes
+
+# Choix, achats et argent
+Psychologie | L’aversion à la perte, quand perdre pèse davantage que gagner
+Psychologie | L’effet de dotation, quand posséder un objet augmente la valeur qu’on lui attribue
+Psychologie | Le biais du statu quo, quand on préfère garder la situation actuelle
+Psychologie | L’effet du choix par défaut, des abonnements aux formulaires
+Psychologie | Le biais des coûts irrécupérables, quand on continue parce qu’on a déjà investi
+Psychologie | L’escalade d’engagement, quand on s’obstine dans une décision qui tourne mal
+Psychologie | Le biais du présent, quand la récompense immédiate l’emporte sur le bénéfice futur
+Psychologie | La comptabilité mentale, quand on traite différemment des sommes pourtant équivalentes
+Psychologie | L’effet de leurre, quand une troisième offre oriente notre choix
+Psychologie | L’effet de compromis, quand l’option intermédiaire paraît la plus raisonnable
+Psychologie | L’effet du prix zéro, quand la gratuité change notre manière de choisir
+Psychologie | L’heuristique de rareté, quand une offre limitée devient plus attirante
+Psychologie | L’aversion à l’ambiguïté, quand on préfère un risque connu à un risque mal défini
+Psychologie | Le biais du risque zéro, quand supprimer un petit risque paraît préférable à réduire un grand
+Psychologie | L’effet de dénomination, quand on dépense plus facilement de petites coupures
+Psychologie | L’effet de l’unité, quand une portion ou un conditionnement guide la quantité consommée
+
+# Temps, confiance et décisions
+Psychologie | Le biais de planification, quand on sous-estime le temps nécessaire
+Psychologie | Le biais d’optimisme, quand on se croit moins exposé que les autres aux difficultés
+Psychologie | L’excès de confiance, quand notre certitude dépasse la précision de nos jugements
+Psychologie | L’effet Dunning-Kruger, ses résultats et les limites de leur interprétation
+Psychologie | Le biais rétrospectif, quand on pense avoir prévu ce qui vient d’arriver
+Psychologie | Le biais de résultat, quand on juge une décision seulement à son issue
+Psychologie | Le biais d’omission, quand ne rien faire semble moins grave qu’agir
+Psychologie | Le biais d’action, quand on agit surtout pour ne pas rester inactif
+Psychologie | Le biais de projection, quand on imagine ses goûts futurs à partir de son état présent
+Psychologie | L’écart empathique chaud-froid, quand on sous-estime l’influence de la faim ou de la colère
+Psychologie | L’oubli de la régression vers la moyenne, quand on explique trop vite un retour à la normale
+
+# Jugement social et relations
+Psychologie | L’effet de halo, quand une qualité positive colore tout le jugement sur une personne
+Psychologie | L’effet de corne, quand un défaut perçu éclipse les autres qualités
+Psychologie | L’erreur fondamentale d’attribution, quand on oublie le poids de la situation
+Psychologie | Le biais d’autocomplaisance, quand on s’attribue les succès et explique autrement les échecs
+Psychologie | Le favoritisme envers son groupe, de l’équipe de travail au club de sport
+Psychologie | L’effet d’homogénéité de l’exogroupe, quand les autres nous paraissent tous semblables
+Psychologie | L’effet de faux consensus, quand on surestime le nombre de gens qui pensent comme soi
+Psychologie | Le biais de fausse unicité, quand on sous-estime ceux qui partagent nos qualités
+Psychologie | Le biais d’autorité, quand le statut d’une personne rend ses affirmations plus convaincantes
+Psychologie | L’effet de mode ou effet bandwagon, quand la popularité influence les préférences
+Psychologie | La pensée de groupe, quand la recherche d’accord empêche d’examiner les objections
+Psychologie | La croyance en un monde juste, quand on suppose que chacun mérite ce qui lui arrive
+Psychologie | Le réalisme naïf, quand on croit voir les faits sans interprétation
+Psychologie | La réactance psychologique, quand une interdiction renforce l’envie de faire l’inverse
+Psychologie | L’effet de projecteur, quand on surestime l’attention que les autres nous portent
+Psychologie | L’illusion de transparence, quand on croit que les autres devinent nos émotions
+Psychologie | L’effet de la victime identifiable, quand une histoire individuelle mobilise davantage
+
+# Mémoire et familiarité
+Psychologie | Les effets de primauté et de récence, quand le début et la fin dominent le souvenir
+Psychologie | La règle du pic et de la fin, quand on résume une expérience par ses moments marquants
+Psychologie | La rétrospection embellie, quand le passé semble plus agréable qu’il ne l’était
+Psychologie | Le biais de cohérence, quand on reconstruit ses opinions passées à partir de celles d’aujourd’hui
+Psychologie | L’effet de désinformation, quand une information ultérieure transforme un souvenir
+Psychologie | La confusion de source, quand on se rappelle une information mais plus son origine
+Psychologie | La cryptomnésie, quand une idée déjà rencontrée semble être une création personnelle
+Psychologie | L’effet de simple exposition, quand la familiarité favorise l’appréciation
+Psychologie | L’effet d’auto-référence, quand une information liée à soi est mieux mémorisée
+
+# Attention et outils numériques
+Psychologie | L’aveuglement au changement, quand une modification visible passe inaperçue
+Psychologie | La cécité d’inattention, quand se concentrer sur une tâche masque un événement inattendu
+Psychologie | Le biais d’automatisation, quand on fait trop confiance à une réponse produite par un outil
+Psychologie | L’aversion aux algorithmes, quand une erreur informatique pèse plus qu’une erreur humaine
+Psychologie | Le biais de l’angle mort, quand on repère les biais des autres plus facilement que les siens

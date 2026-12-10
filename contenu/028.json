@@ -1,0 +1,24 @@
+{
+  "title": "Le biais des coûts irrécupérables",
+  "domain": "Psychologie",
+  "source": "personnel",
+  "intro": [
+    "Avoir déjà payé ou beaucoup travaillé peut nous pousser à poursuivre une activité devenue peu intéressante.",
+    "Le biais des coûts irrécupérables consiste à laisser ces dépenses passées peser sur le choix présent."
+  ],
+  "mecanisme": "L’argent, le temps ou l’effort engagés ne peuvent plus être récupérés. Continuer peut donner l’impression d’éviter le gaspillage, alors que cela ajoute parfois une nouvelle dépense à une perte déjà acquise. Le passé devient une raison de s’obstiner.",
+  "portee": "Finir un film décevant uniquement parce que le billet est payé en fournit un exemple. Le prix du billet restera perdu dans les deux cas. La décision porte désormais sur la meilleure façon d’utiliser le temps qui reste.",
+  "posterite": "Pour réfléchir autrement, on peut comparer les bénéfices et les coûts futurs des options disponibles. Continuer reste justifié si les perspectives sont bonnes. Abandonner systématiquement serait une autre erreur : un effort supplémentaire peut parfois permettre d’atteindre un objectif encore intéressant.",
+  "anecdote": "Arkes et Blumer étudient des abonnements au théâtre vendus avec des réductions aléatoires. Les abonnés ayant payé davantage assistent à plus de spectacles pendant la première moitié de la saison. Cette différence ne persiste pas ensuite.",
+  "reference": {
+    "label": "Hal Arkes et Catherine Blumer, « The Psychology of Sunk Cost », 1985",
+    "url": "https://doi.org/10.1016/0749-5978(85)90049-4"
+  },
+  "sketch": {
+    "motif": "trajectoire",
+    "caption": "Une dépense passée reste derrière nous ; une flèche indique les choix à venir."
+  },
+  "aliases": ["Coûts irrécupérables", "Sunk cost fallacy", "Sunk cost effect", "Le biais des coûts irrécupérables, quand on continue parce qu’on a déjà investi"],
+  "date": "2026-12-10",
+  "number": 28
+}

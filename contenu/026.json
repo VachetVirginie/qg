@@ -1,0 +1,24 @@
+{
+  "title": "Le biais de confirmation",
+  "domain": "Psychologie",
+  "source": "personnel",
+  "intro": [
+    "Le biais de confirmation nous pousse à privilégier les informations qui confortent nos idées.",
+    "Une conviction peut ainsi se renforcer sans avoir réellement été mise à l’épreuve."
+  ],
+  "mecanisme": "Nous cherchons plus volontiers des indices favorables à notre hypothèse et examinons parfois plus sévèrement les objections. Cela peut orienter nos recherches, notre interprétation et nos souvenirs. Le phénomène ne suppose ni mensonge délibéré ni mauvaise intention.",
+  "portee": "Par exemple, croire qu’un collègue est peu fiable peut conduire à remarquer ses retards tout en négligeant ses réussites. Les exemples semblent alors confirmer le portrait initial, parce que les contre-exemples ont reçu moins d’attention.",
+  "posterite": "Le connaître invite à demander quel fait pourrait nous faire changer d’avis. Comparer des explications concurrentes et rechercher une objection sérieuse peut aider à mieux tester une idée. Avoir raison une fois ne garantit pas une bonne méthode.",
+  "anecdote": "En 1960, Peter Wason propose de découvrir une règle à partir de la suite 2, 4, 6. Tester seulement d’autres nombres pairs croissants ne suffit pas : la règle accepte aussi 1, 2, 9. Chercher un contre-exemple devient décisif.",
+  "reference": {
+    "label": "Peter Wason, « On the Failure to Eliminate Hypotheses in a Conceptual Task », 1960",
+    "url": "https://doi.org/10.1080/17470216008416717"
+  },
+  "sketch": {
+    "motif": "branches",
+    "caption": "Une idée se divise en deux pistes : la confirmer et essayer de la réfuter."
+  },
+  "aliases": ["Biais de confirmation", "Confirmation bias", "Le biais de confirmation, quand on retient surtout ce qui conforte ses idées"],
+  "date": "2026-12-10",
+  "number": 26
+}

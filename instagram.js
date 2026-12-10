@@ -4,6 +4,9 @@ const frenchSentences = new Intl.Segmenter('fr', { granularity: 'sentence' })
 const frenchWords = new Intl.Segmenter('fr', { granularity: 'word' })
 const normalizeTopic = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('fr')
 const hookIdeas = [
+  ['confirmation', 'Et si tu cherchais surtout à te donner raison ?'],
+  ['ancrage', 'Pourquoi un prix barré change-t-il ton jugement ?'],
+  ['irrecuperables', 'Faut-il continuer juste parce qu’on a déjà payé ?'],
   ['pangee', 'Et si tous les continents n’en formaient qu’un ?'],
   ['derive des continents', 'Les continents ont-ils toujours été à cette place ?'],
   ['babbage', 'Comment calculer avec des engrenages ?'],

@@ -34,7 +34,7 @@ function html(title, relative, markup, description, interactive = false) {
   <link rel="icon" href="${relative}favicon.svg?v=logo-four-1" type="image/svg+xml">
 ${interactive ? `  <link rel="stylesheet" href="${relative}tailwind.css">
   <script src="${relative}carnet.js" defer></script>
-  <script type="module" src="${relative}instagram.js?v=logo-four-1"></script>
+  <script type="module" src="${relative}instagram.js?v=biais-1"></script>
 ` : ''}  <link rel="stylesheet" href="${relative}style.css?v=logo-four-1">
 </head>
 <body>

@@ -1,0 +1,24 @@
+{
+  "title": "Le biais d’ancrage",
+  "domain": "Psychologie",
+  "source": "personnel",
+  "intro": [
+    "Le biais d’ancrage donne un poids excessif à une première valeur dans nos estimations.",
+    "Un prix affiché peut ainsi servir de référence avant même que nous ayons comparé les offres."
+  ],
+  "mecanisme": "Pour juger une quantité incertaine, nous pouvons partir d’un nombre disponible puis ajuster notre réponse. Cet ajustement reste parfois insuffisant. D’autres explications soulignent que l’ancre rend certaines informations plus accessibles. Le résultat demeure une estimation attirée vers cette référence.",
+  "portee": "Imagine un manteau annoncé à deux cents euros, puis proposé à cent vingt. La réduction paraît séduisante, même si des articles comparables coûtent moins cher ailleurs. Le prix barré influence le jugement sans prouver que l’achat constitue une bonne affaire.",
+  "posterite": "Ce phénomène éclaire les négociations et la présentation commerciale des prix. Définir son budget avant de consulter les offres et comparer plusieurs vendeurs aide à construire une référence indépendante. Reconnaître une ancre ne suffit toutefois pas toujours à neutraliser son influence.",
+  "anecdote": "En 1974, Tversky et Kahneman utilisent une roue donnant dix ou soixante-cinq avant une estimation géographique. Les réponses se rapprochent du nombre montré, bien que cette roue ne fournisse aucune information pertinente sur la question.",
+  "reference": {
+    "label": "Federal Reserve Bank of St. Louis, « The Anchoring Effect », 2021",
+    "url": "https://www.stlouisfed.org/publications/page-one-economics/2021/04/01/the-anchoring-effect"
+  },
+  "sketch": {
+    "motif": "equilibre",
+    "caption": "Deux prix sont comparés, mais la première valeur fait pencher le jugement."
+  },
+  "aliases": ["Biais d’ancrage", "Effet d’ancrage", "Anchoring bias", "Le biais d’ancrage, quand le premier prix ou chiffre influence les suivants"],
+  "date": "2026-12-10",
+  "number": 27
+}
