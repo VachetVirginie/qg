@@ -1,0 +1,28 @@
+{
+  "title": "La ligne Wallace",
+  "domain": "Sciences",
+  "source": "personnel",
+  "intro": [
+    "Dans l’archipel malais, des îles proches peuvent abriter des animaux très différents.",
+    "La ligne Wallace matérialise une frontière biogéographique entre des faunes d’affinités asiatiques et australiennes."
+  ],
+  "mecanisme": "Le naturaliste Alfred Russel Wallace compare les animaux rencontrés au cours de ses voyages. Il remarque des changements marqués dans leur répartition. Tracer une ligne permet de rendre visible cette rupture, au lieu de supposer que la seule proximité géographique produit nécessairement des populations semblables.",
+  "portee": "La biogéographie étudie où vivent les organismes et pourquoi. Une répartition dépend des possibilités de déplacement et de l’histoire des milieux. Les mers et les terres jouent donc un rôle dans la formation des ensembles vivants que décrit une carte.",
+  "posterite": "Wallace est aussi arrivé indépendamment de Darwin à l’idée de sélection naturelle. Ses observations rappellent que les collections, les voyages et la comparaison des lieux ont participé à la construction de la biologie évolutive.",
+  "anecdote": "Avant ses recherches dans l’archipel malais, Wallace a perdu presque toutes ses collections amazoniennes dans l’incendie de son navire. Il a néanmoins organisé une nouvelle expédition. Quelques dessins sauvés du naufrage sont conservés au musée de Londres.",
+  "reference": {
+    "label": "Natural History Museum, « Who was Alfred Russel Wallace? », voyages et frontière des faunes",
+    "url": "https://www.nhm.ac.uk/discover/who-was-alfred-russel-wallace.html"
+  },
+  "sketch": {
+    "motif": "fil",
+    "caption": "Une ligne sépare deux groupes d’îles et leurs animaux."
+  },
+  "aliases": [
+    "Ligne Wallace"
+  ],
+  "pageId": 1150968,
+  "entity": "Q210746",
+  "date": "2026-12-10",
+  "number": 25
+}
