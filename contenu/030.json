@@ -1,0 +1,28 @@
+{
+  "title": "L’effet Leidenfrost",
+  "domain": "Sciences",
+  "source": "personnel",
+  "intro": [
+    "Sur une surface suffisamment chaude, une goutte peut glisser au lieu de disparaître immédiatement.",
+    "L’effet Leidenfrost se produit lorsqu’une couche de vapeur sépare le liquide du solide."
+  ],
+  "mecanisme": "La partie inférieure de la goutte se vaporise rapidement. La vapeur formée soutient le liquide et s’échappe sur les côtés. Cette couche limite le contact direct avec la surface. Elle est continuellement alimentée par l’évaporation de la goutte, qui finit donc par disparaître.",
+  "portee": "Une surface plus chaude ne garantit pas toujours un refroidissement plus efficace par un liquide. Le film de vapeur peut réduire les échanges thermiques. Comprendre sa formation importe ainsi pour les techniques de refroidissement et pour la manipulation de petites quantités de liquide.",
+  "posterite": "Les chercheurs étudient la forme et les mouvements de ce coussin. La goutte peut osciller, se déformer ou se déplacer. Un phénomène facile à observer ouvre ainsi sur des problèmes complexes de mécanique des fluides et de transfert de chaleur.",
+  "anecdote": "Certaines expériences montrent des gouttes qui rebondissent spontanément, comme sur un minuscule trampoline. Leur support n’est pourtant ni un ressort ni une membrane : c’est la vapeur qu’elles produisent elles-mêmes au-dessus de la surface chaude.",
+  "reference": {
+    "label": "« Leidenfrost droplet trampolining », Nature Communications, 2021",
+    "url": "https://www.nature.com/articles/s41467-021-21981-z"
+  },
+  "sketch": {
+    "motif": "couches",
+    "caption": "Une goutte repose sur une fine couche de vapeur au-dessus du solide."
+  },
+  "aliases": [
+    "Effet Leidenfrost"
+  ],
+  "pageId": 800963,
+  "entity": "Q654136",
+  "date": "2026-12-12",
+  "number": 30
+}
