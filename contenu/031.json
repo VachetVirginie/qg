@@ -1,0 +1,30 @@
+{
+  "title": "Le gène FOXP2",
+  "domain": "Sciences",
+  "source": "personnel",
+  "intro": [
+    "FOXP2 est souvent présenté trop rapidement comme le gène du langage.",
+    "Il fournit en réalité les instructions d’une protéine qui régule l’activité d’autres gènes."
+  ],
+  "mecanisme": "La protéine agit comme un facteur de transcription : elle se fixe à l’ADN et contribue à contrôler quels gènes sont actifs. Elle intervient dans plusieurs tissus, dont le cerveau. Son rôle concerne notamment le fonctionnement et l’adaptation des connexions entre neurones.",
+  "portee": "Certaines variations de FOXP2 perturbent le développement de la parole et du langage. Étudier ces situations aide à comprendre des mécanismes biologiques nécessaires à ces capacités. Cela ne signifie pas qu’un seul gène suffise à produire une langue ou à déterminer tout apprentissage.",
+  "posterite": "Le cas montre comment passer d’un trouble observé à une recherche sur des réseaux de régulation. Un facteur biologique peut être important sans constituer une explication complète. Le raccourci médiatique cache alors les interactions que les chercheurs tentent précisément de démêler.",
+  "anecdote": "FOXP2 se situe sur le chromosome sept. Quand une modification touche aussi des gènes voisins, les conséquences peuvent dépasser celles d’une variation limitée à FOXP2. Le contexte génétique compte donc autant que le nom retenu dans un titre.",
+  "reference": {
+    "label": "MedlinePlus Genetics, « FOXP2 gene », fonction et variations génétiques",
+    "url": "https://medlineplus.gov/genetics/gene/foxp2/"
+  },
+  "sketch": {
+    "motif": "branches",
+    "caption": "Un régulateur se ramifie vers plusieurs gènes : une action en réseau."
+  },
+  "aliases": [
+    "FOXP2",
+    "Forkhead box P2",
+    "Protéine Forkhead-P2"
+  ],
+  "pageId": 6056355,
+  "entity": "Q227241",
+  "date": "2026-12-13",
+  "number": 31
+}
