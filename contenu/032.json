@@ -1,0 +1,29 @@
+{
+  "title": "La Grande Puanteur de 1858",
+  "domain": "Histoire",
+  "source": "personnel",
+  "intro": [
+    "À Londres, pendant l’été 1858, la Tamise dégage une odeur qui devient insupportable jusque dans le Parlement.",
+    "Cette Grande Puanteur accélère la construction d’un réseau d’égouts qui transforme la capitale."
+  ],
+  "mecanisme": "Les eaux usées des habitations et les déchets industriels se déversent dans le fleuve. La croissance urbaine aggrave la pollution et la chaleur estivale rend la situation intenable. Les anciens égouts transportent les rejets vers la rivière au lieu de les éloigner des habitants.",
+  "portee": "L’ingénieur Joseph Bazalgette organise un système de collecteurs qui intercepte ces écoulements. Des stations de pompage permettent de transporter les eaux usées vers l’aval. Cette infrastructure change aussi les berges, réaménagées au cours des travaux.",
+  "posterite": "L’épisode montre comment une nuisance rend visible un problème collectif longtemps différé. Le chantier relève autant de la décision publique et du financement que de la technique. Il contribue durablement à l’assainissement de Londres moderne.",
+  "anecdote": "On accusait alors volontiers les mauvaises odeurs de transmettre le choléra. La maladie se propage pourtant par l’eau contaminée. Une explication erronée du danger pouvait donc accompagner une transformation sanitaire efficace.",
+  "reference": {
+    "label": "Historic England, « The Great Stink », histoire du réseau de Bazalgette",
+    "url": "https://historicengland.org.uk/images-books/archive/collections/photographs/the-great-stink"
+  },
+  "sketch": {
+    "motif": "branches",
+    "caption": "Des ramifications rejoignent un collecteur qui éloigne les eaux usées."
+  },
+  "aliases": [
+    "Grande Puanteur",
+    "Great Stink"
+  ],
+  "pageId": 3161637,
+  "entity": "Q546233",
+  "date": "2026-12-14",
+  "number": 32
+}
