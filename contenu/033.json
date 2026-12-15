@@ -1,0 +1,27 @@
+{
+  "title": "Le syndrome NIMBY (« Not In My Backyard »)",
+  "domain": "Société",
+  "source": "personnel",
+  "intro": [
+    "NIMBY signifie « pas dans mon jardin » et désigne une opposition à l’implantation locale d’un projet.",
+    "L’expression met en lumière la tension entre un bénéfice collectif annoncé et des nuisances concentrées sur certains habitants."
+  ],
+  "mecanisme": "Un équipement peut servir un vaste territoire tout en modifiant fortement la vie de ses voisins. Bruit, paysage ou risques perçus suscitent alors des contestations. La localisation répartit donc les avantages et les contraintes de manière inégale, ce qui alimente le conflit.",
+  "portee": "Qualifier une mobilisation de NIMBY ne suffit pas à juger ses arguments. Les riverains peuvent aussi discuter l’utilité du projet, son coût ou ses conséquences environnementales. Réduire leur position à un simple égoïsme empêche d’examiner ces désaccords.",
+  "posterite": "La notion intervient dans les débats sur les infrastructures et la participation citoyenne. Elle invite à regarder qui décide, qui bénéficie et qui supporte les effets. Ces questions aident à organiser une discussion concrète sur les choix possibles.",
+  "anecdote": "En 2023, la Commission d’enrichissement de la langue française recommande « non au projet ici », abrégé NAPI. Elle distingue cette attitude de « ni ici, ni ailleurs », NINA, qui conteste le projet quel que soit son emplacement.",
+  "reference": {
+    "label": "Sénat, Décider en 2017 ; Journal officiel, recommandation NIMBY et NIABY, 2023",
+    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047614855"
+  },
+  "sketch": {
+    "motif": "equilibre",
+    "caption": "Une balance oppose les bénéfices partagés aux nuisances locales."
+  },
+  "aliases": [
+    "NIMBY",
+    "Syndrome NIMBY"
+  ],
+  "date": "2026-12-15",
+  "number": 33
+}
