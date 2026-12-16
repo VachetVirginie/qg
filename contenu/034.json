@@ -1,0 +1,28 @@
+{
+  "title": "Le Doggerland",
+  "domain": "Histoire",
+  "source": "personnel",
+  "intro": [
+    "Sous la mer du Nord se trouvent des paysages où des êtres humains ont autrefois vécu.",
+    "Le Doggerland reliait la Grande-Bretagne à l’Europe continentale avant sa submersion progressive."
+  ],
+  "mecanisme": "Pendant les périodes glaciaires, une grande quantité d’eau reste enfermée dans les calottes de glace. Le niveau marin est plus bas et découvre des terres aujourd’hui sous les vagues. Avec le réchauffement et la fonte, la mer gagne progressivement sur ces espaces.",
+  "portee": "Ce territoire ne se réduit pas à un passage entre deux rivages. C’était un milieu habitable, avec des cours d’eau et des ressources. Le reconstituer permet de replacer les déplacements humains dans une géographie très différente de nos cartes actuelles.",
+  "posterite": "Les chercheurs croisent notamment les relevés du sous-sol marin et les sédiments. Leurs modèles restituent des paysages disparus et guident de futures recherches archéologiques. Une carte des fonds peut ainsi devenir une carte d’anciens lieux de vie.",
+  "anecdote": "L’université de Bradford a présenté une simulation où le territoire se réduit en archipel, puis en île. Regarder la côte reculer aide à comprendre pourquoi une frontière terrestre familière peut être récente à l’échelle de la préhistoire.",
+  "reference": {
+    "label": "Université de Bradford, « Final days of Doggerland », simulation et recherches, 2025",
+    "url": "https://www.bradford.ac.uk/news/archive/2025/final-days-of-doggerland-interactive-map-and-animation.php"
+  },
+  "sketch": {
+    "motif": "couches",
+    "caption": "Une côte ancienne sous une ligne figurant le niveau actuel de la mer."
+  },
+  "aliases": [
+    "Doggerland"
+  ],
+  "pageId": 3467436,
+  "entity": "Q1138308",
+  "date": "2026-12-16",
+  "number": 34
+}
