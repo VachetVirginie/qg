@@ -1,0 +1,30 @@
+{
+  "title": "L’heuristique de disponibilité",
+  "domain": "Psychologie",
+  "source": "personnel",
+  "intro": [
+    "Un événement paraît parfois fréquent simplement parce qu’un exemple nous vient facilement à l’esprit.",
+    "L’heuristique de disponibilité remplace alors une estimation difficile par une question plus simple sur notre mémoire."
+  ],
+  "mecanisme": "Pour évaluer un risque, nous rappelons des situations connues. Une image frappante, une expérience récente ou une information répétée peut faciliter ce rappel. Or la facilité à trouver un exemple ne mesure pas directement la fréquence réelle des événements.",
+  "portee": "Après un reportage sur des cambriolages, on peut imaginer que leur nombre augmente dans son quartier. Le reportage rend ces situations présentes à l’esprit, mais ne décrit pas nécessairement leur évolution locale. Il faut distinguer visibilité médiatique et données comparables.",
+  "posterite": "Ce raccourci n’est pas toujours mauvais : des expériences représentatives peuvent guider utilement une estimation rapide. Pour le contrôler, on peut préciser la population et la période concernées, puis chercher des chiffres plutôt que multiplier les anecdotes marquantes.",
+  "anecdote": "Tversky et Kahneman ont demandé si une lettre apparaissait davantage au début des mots anglais ou en troisième position. Les exemples commençant par une lettre étant plus faciles à retrouver, cette facilité pouvait orienter les estimations de fréquence.",
+  "reference": {
+    "label": "Amos Tversky et Daniel Kahneman, « Availability: A Heuristic for Judging Frequency and Probability », 1973",
+    "url": "https://doi.org/10.1016/0010-0285(73)90033-9"
+  },
+  "sketch": {
+    "motif": "rayonnement",
+    "caption": "Un souvenir très visible rayonne davantage que plusieurs événements discrets."
+  },
+  "aliases": [
+    "Heuristique de disponibilité",
+    "Biais de disponibilité",
+    "Availability heuristic",
+    "L’heuristique de disponibilité, quand un exemple marquant fausse notre estimation du risque"
+  ],
+  "entity": "Q1462985",
+  "date": "2026-12-17",
+  "number": 35
+}
