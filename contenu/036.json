@@ -1,0 +1,30 @@
+{
+  "title": "L’aversion à la perte",
+  "domain": "Psychologie",
+  "source": "personnel",
+  "intro": [
+    "Perdre une somme peut nous affecter davantage que gagner la même somme ne nous réjouit.",
+    "L’aversion à la perte décrit cette asymétrie, sans supposer qu’elle soit identique pour tout le monde."
+  ],
+  "mecanisme": "Nous évaluons souvent une situation relativement à un point de référence : notre argent actuel, une attente ou une possession. Une variation peut alors être vécue comme un gain ou une perte. Dans la théorie des perspectives, les pertes pèsent davantage.",
+  "portee": "Imagine deux choix autour d’un jeu : conserver ses jetons ou en risquer quelques-uns pour espérer en gagner autant. Refuser ce pari peut refléter le poids ressenti de la perte. Cela ne signifie pas que tout refus de risque soit irrationnel.",
+  "posterite": "La notion aide à analyser certaines décisions économiques, mais ne constitue pas une règle universelle. Son importance dépend de la situation, des montants et de la méthode de mesure. Il faut distinguer la peur de perdre d’autres raisons de choisir.",
+  "anecdote": "Dans sa conférence Nobel de 2002, Daniel Kahneman présente une courbe de valeur plus pentue du côté des pertes. Le dessin rend visible une idée : des variations monétaires égales peuvent produire des expériences subjectives différentes.",
+  "reference": {
+    "label": "Daniel Kahneman, « Maps of Bounded Rationality », conférence Nobel, 2002, figure 6",
+    "url": "https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf"
+  },
+  "sketch": {
+    "motif": "equilibre",
+    "caption": "Deux sommes égales font pencher différemment la balance des gains et des pertes."
+  },
+  "aliases": [
+    "Aversion à la perte",
+    "Aversion aux pertes",
+    "Loss aversion",
+    "L’aversion à la perte, quand perdre pèse davantage que gagner"
+  ],
+  "entity": "Q2874240",
+  "date": "2026-12-18",
+  "number": 36
+}
